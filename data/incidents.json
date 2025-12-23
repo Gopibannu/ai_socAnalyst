@@ -1,0 +1,3243 @@
+[
+  {
+    "time": "2025-12-23T06:32:44.753Z",
+    "severity": "Low",
+    "action": "Block IP",
+    "attacks": [],
+    "reasoning": "No suspicious activity detected."
+  },
+  {
+    "time": "2025-12-23T06:37:01.394Z",
+    "severity": "High",
+    "action": "Block IP",
+    "attacks": [
+      {
+        "attack_type": "SQL Injection",
+        "attacker_ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:32:50.756Z"
+        }
+      },
+      {
+        "attack_type": "SQL Injection",
+        "attacker_ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:32:55.756Z"
+        }
+      },
+      {
+        "attack_type": "SQL Injection",
+        "attacker_ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:33:13.226Z"
+        }
+      },
+      {
+        "attack_type": "SQL Injection",
+        "attacker_ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:35:44.940Z"
+        }
+      },
+      {
+        "attack_type": "SQL Injection",
+        "attacker_ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:36:54.711Z"
+        }
+      }
+    ],
+    "reasoning": "**Attack Analysis**\n\nThe provided attacks are all of type \"SQL Injection\" originating from the same IP address (`8.8.8.8`). The payload for each attack is identical (`' OR 1=1`), which is a common technique used to exploit SQL injection vulnerabilities. This payload is designed to manipulate the SQL query to always return true, potentially allowing the attacker to access or modify sensitive data.\n\n**Severity Classification: High**\n\nThe severity of these attacks is classified as **High** for several reasons:\n\n1. **SQL Injection**: This type of attack can lead to unauthorized access to sensitive data, modification of data, or even complete control of the database.\n2. **Repeated Attacks**: The fact that there are multiple attacks from the same IP address in a short period suggests a determined attacker, increasing the likelihood of a successful exploit.\n3. **Identical Payload**: The use of the same payload in each attack indicates that the attacker is likely using an automated tool or script to exploit the vulnerability.\n\n**Response Suggestions:**\n\n1. **Block the Attacker's IP**: Immediately block the IP address (`8.8.8.8`) at the firewall or network level to prevent further attacks.\n2. **Investigate and Remediate the Vulnerability**: Identify the vulnerable application or database and apply patches or updates to fix the SQL injection vulnerability.\n3. **Monitor Database Activity**: Closely monitor database activity for any suspicious behavior, such as unusual queries or data modifications.\n4. **Implement WAF Rules**: If a Web Application Firewall (WAF) is in place, implement rules to detect and prevent SQL injection attacks.\n5. **Conduct a Thorough Incident Response**: Perform a thorough incident response to determine if any data has been compromised or if the attacker has gained unauthorized access to the system.\n\n**Additional Recommendations:**\n\n1. **Implement Input Validation**: Ensure that all user input is validated and sanitized to prevent SQL injection attacks.\n2. **Use Prepared Statements**: Use prepared statements with parameterized queries to prevent SQL injection attacks.\n3. **Regularly Update and Patch**: Regularly update and patch applications, databases, and operating systems to prevent exploitation of known vulnerabilities.\n4. **Conduct Regular Security Audits**: Conduct regular security audits to identify and remediate vulnerabilities before they can be exploited."
+  },
+  {
+    "time": "2025-12-23T06:37:15.731Z",
+    "severity": "High",
+    "action": "Block IP",
+    "attacks": [
+      {
+        "attack_type": "SQL Injection",
+        "attacker_ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:32:50.756Z"
+        }
+      },
+      {
+        "attack_type": "SQL Injection",
+        "attacker_ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:32:55.756Z"
+        }
+      },
+      {
+        "attack_type": "SQL Injection",
+        "attacker_ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:33:13.226Z"
+        }
+      },
+      {
+        "attack_type": "SQL Injection",
+        "attacker_ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:35:44.940Z"
+        }
+      },
+      {
+        "attack_type": "SQL Injection",
+        "attacker_ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:36:54.711Z"
+        }
+      }
+    ],
+    "reasoning": "**Attack Analysis**\n\nThe provided attacks are a series of SQL Injection attempts originating from the same IP address (`8.8.8.8`). The payload (`' OR 1=1`) is a common SQL Injection technique used to bypass authentication or extract data from a database.\n\n**Severity Classification: High**\n\nThe severity of these attacks is classified as **High** for several reasons:\n\n1. **Frequency and Persistence**: The attacks are frequent, with five attempts made within a short time frame (approximately 4 minutes). This suggests a determined attacker who is trying to exploit a vulnerability.\n2. **SQL Injection**: SQL Injection is a serious vulnerability that can lead to unauthorized data access, modification, or deletion. If successful, the attacker could potentially extract sensitive data, disrupt database operations, or even gain administrative access.\n3. **Same Attacker IP**: The fact that all attacks originate from the same IP address (`8.8.8.8`) indicates a potential targeted attack. This could be a sign of a more sophisticated attacker who is trying to exploit a specific vulnerability.\n\n**Response Suggestions:**\n\n1. **Block the Attacker IP**: Immediately block the IP address (`8.8.8.8`) at the firewall or network level to prevent further attacks.\n2. **Investigate and Patch Vulnerabilities**: Investigate the targeted application or database to identify and patch any SQL Injection vulnerabilities.\n3. **Monitor Database Activity**: Closely monitor database activity for any suspicious behavior, such as unusual queries or data access patterns.\n4. **Implement WAF Rules**: Consider implementing Web Application Firewall (WAF) rules to detect and prevent SQL Injection attacks.\n5. **Incident Response**: Activate incident response procedures to ensure that the attack is properly contained, and any potential damage is mitigated.\n\n**Additional Recommendations:**\n\n1. **Conduct a thorough security audit** to identify any other potential vulnerabilities in the application or database.\n2. **Implement a Web Application Firewall (WAF)** to provide an additional layer of protection against SQL Injection and other web-based attacks.\n3. **Regularly update and patch** all software and systems to ensure that known vulnerabilities are addressed.\n4. **Provide security awareness training** to developers and administrators to ensure that they are aware of the risks associated with SQL Injection and other web-based attacks."
+  },
+  {
+    "time": "2025-12-23T06:37:58.391Z",
+    "severity": "High",
+    "action": "Block IP",
+    "attacks": [
+      {
+        "attack_type": "SQL Injection",
+        "attacker_ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:32:50.756Z"
+        }
+      },
+      {
+        "attack_type": "SQL Injection",
+        "attacker_ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:32:55.756Z"
+        }
+      },
+      {
+        "attack_type": "SQL Injection",
+        "attacker_ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:33:13.226Z"
+        }
+      },
+      {
+        "attack_type": "SQL Injection",
+        "attacker_ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:35:44.940Z"
+        }
+      },
+      {
+        "attack_type": "SQL Injection",
+        "attacker_ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:36:54.711Z"
+        }
+      }
+    ],
+    "reasoning": "**Attack Analysis**\n\nThe provided attacks are all of type \"SQL Injection\" originating from the same IP address (`8.8.8.8`). The payload for each attack is identical (`' OR 1=1`), which is a common technique used to exploit SQL injection vulnerabilities. This payload is designed to manipulate the SQL query to always return true, potentially allowing the attacker to access or modify sensitive data.\n\n**Severity Classification: High**\n\nThe severity of these attacks is classified as **High** for several reasons:\n\n1. **SQL Injection**: SQL injection attacks can lead to unauthorized access to sensitive data, modification of data, or even complete control of the database.\n2. **Repeated Attacks**: The fact that there are multiple attacks from the same IP address in a short period suggests a determined attacker, increasing the likelihood of a successful exploit.\n3. **Identical Payload**: The use of the same payload in each attack indicates that the attacker is likely using an automated tool or script to exploit the vulnerability.\n\n**Response Suggestions:**\n\n1. **Block the Attacker's IP**: Immediately block the IP address (`8.8.8.8`) at the firewall or network level to prevent further attacks.\n2. **Investigate and Remediate the Vulnerability**: Identify the vulnerable application or database and apply patches or updates to fix the SQL injection vulnerability.\n3. **Monitor Database Activity**: Closely monitor database activity for any suspicious behavior, such as unusual queries or data modifications.\n4. **Implement WAF Rules**: Consider implementing Web Application Firewall (WAF) rules to detect and prevent SQL injection attacks.\n5. **Conduct a Thorough Incident Response**: Perform a thorough incident response to determine if any sensitive data has been compromised and take necessary steps to contain and remediate the incident.\n\n**Additional Recommendations:**\n\n1. **Implement Input Validation**: Ensure that all user input is validated and sanitized to prevent SQL injection attacks.\n2. **Use Prepared Statements**: Use prepared statements with parameterized queries to prevent SQL injection attacks.\n3. **Regularly Update and Patch**: Regularly update and patch applications, databases, and frameworks to prevent exploitation of known vulnerabilities.\n4. **Conduct Regular Security Audits**: Conduct regular security audits to identify and remediate vulnerabilities before they can be exploited."
+  },
+  {
+    "time": "2025-12-23T06:38:28.847Z",
+    "severity": "High",
+    "action": "Block IP",
+    "attacks": [
+      {
+        "attack_type": "SQL Injection",
+        "attacker_ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:32:50.756Z"
+        }
+      },
+      {
+        "attack_type": "SQL Injection",
+        "attacker_ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:32:55.756Z"
+        }
+      },
+      {
+        "attack_type": "SQL Injection",
+        "attacker_ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:33:13.226Z"
+        }
+      },
+      {
+        "attack_type": "SQL Injection",
+        "attacker_ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:35:44.940Z"
+        }
+      },
+      {
+        "attack_type": "SQL Injection",
+        "attacker_ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:36:54.711Z"
+        }
+      }
+    ],
+    "reasoning": "**Attack Analysis**\n\nThe provided attacks are a series of SQL Injection attempts originating from the same IP address (`8.8.8.8`). The payload (`' OR 1=1`) is a common SQL Injection technique used to bypass authentication or extract sensitive data.\n\n**Severity Classification: High**\n\nThe severity of these attacks is classified as **High** for several reasons:\n\n1. **Frequency**: The attacks are repeated within a short time frame, indicating a potential automated attack or a determined attacker.\n2. **Consistency**: The payload remains the same, suggesting that the attacker is trying to exploit a specific vulnerability.\n3. **Potential Impact**: Successful SQL Injection attacks can lead to unauthorized data access, modification, or deletion, which can have significant consequences.\n\n**Response Suggestions:**\n\n1. **Block the Attacker's IP**: Immediately block the IP address (`8.8.8.8`) at the firewall or network level to prevent further attacks.\n2. **Investigate the Vulnerability**: Identify the vulnerable application or database and investigate the root cause of the SQL Injection vulnerability.\n3. **Patch or Remediate**: Apply patches or implement remediation measures to fix the vulnerability and prevent similar attacks in the future.\n4. **Monitor for Similar Attacks**: Closely monitor the system for similar attacks from different IP addresses, as the attacker may try to switch to a different IP address.\n5. **Consider Implementing WAF**: Consider implementing a Web Application Firewall (WAF) to detect and prevent SQL Injection attacks in the future.\n6. **Review Logs and Audit Trails**: Review logs and audit trails to detect any potential data breaches or unauthorized access resulting from the attacks.\n\n**Additional Recommendations:**\n\n1. **Implement Input Validation**: Ensure that all user input is validated and sanitized to prevent SQL Injection attacks.\n2. **Use Prepared Statements**: Use prepared statements with parameterized queries to prevent SQL Injection attacks.\n3. **Regularly Update and Patch**: Regularly update and patch applications, databases, and operating systems to prevent exploitation of known vulnerabilities.\n4. **Conduct Regular Security Audits**: Conduct regular security audits to identify and address potential vulnerabilities and weaknesses."
+  },
+  {
+    "time": "2025-12-23T06:38:51.782Z",
+    "severity": "High",
+    "action": "Block IP",
+    "attacks": [
+      {
+        "attack_type": "SQL Injection",
+        "attacker_ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:32:50.756Z"
+        }
+      },
+      {
+        "attack_type": "SQL Injection",
+        "attacker_ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:32:55.756Z"
+        }
+      },
+      {
+        "attack_type": "SQL Injection",
+        "attacker_ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:33:13.226Z"
+        }
+      },
+      {
+        "attack_type": "SQL Injection",
+        "attacker_ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:35:44.940Z"
+        }
+      },
+      {
+        "attack_type": "SQL Injection",
+        "attacker_ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:36:54.711Z"
+        }
+      },
+      {
+        "attack_type": "SQL Injection",
+        "attacker_ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:38:34.748Z"
+        }
+      }
+    ],
+    "reasoning": "**Attack Analysis**\n\nThe provided attacks are all of type \"SQL Injection\" with the same attacker IP address (`8.8.8.8`) and payload (`' OR 1=1`). This payload is a classic example of a SQL Injection attack, where the attacker is attempting to inject malicious SQL code to manipulate the database.\n\n**Severity Classification**\n\nBased on the information provided, I would classify these attacks as **High** severity. Here's why:\n\n1. **SQL Injection**: SQL Injection attacks can potentially allow an attacker to access, modify, or delete sensitive data in the database.\n2. **Consistent attacks**: The attacks are consistent in terms of the payload and attacker IP address, indicating a potential automated attack or a determined attacker.\n3. **Short time frame**: The attacks occurred within a short time frame (approximately 6 minutes), suggesting a rapid-fire approach to exploit potential vulnerabilities.\n\n**Response Suggestions**\n\nTo respond to these attacks, I recommend the following:\n\n1. **Block the attacker IP address**: Immediately block the attacker IP address (`8.8.8.8`) at the firewall or network level to prevent further attacks.\n2. **Inspect database logs**: Review the database logs to determine if any malicious activity has occurred as a result of these attacks.\n3. **Verify input validation**: Ensure that input validation and sanitization are properly implemented on the affected application to prevent similar SQL Injection attacks in the future.\n4. **Conduct a vulnerability assessment**: Perform a thorough vulnerability assessment to identify and address any potential vulnerabilities that may have been exploited by the attacker.\n5. **Monitor for further attacks**: Continuously monitor the system and network for any further suspicious activity, and be prepared to respond quickly to potential future attacks.\n\n**Additional Recommendations**\n\nTo prevent similar attacks in the future, consider implementing the following:\n\n1. **Web Application Firewall (WAF)**: Implement a WAF to detect and prevent common web attacks, including SQL Injection.\n2. **Intrusion Detection and Prevention Systems (IDPS)**: Deploy IDPS to detect and prevent potential attacks in real-time.\n3. **Regular security updates and patches**: Ensure that all systems, applications, and databases are up-to-date with the latest security patches and updates.\n4. **Security awareness training**: Provide security awareness training to developers and administrators to ensure they understand the risks and consequences of SQL Injection attacks."
+  },
+  {
+    "time": "2025-12-23T06:45:58.307Z",
+    "severity": "High",
+    "action": "Block IP",
+    "attacks": [
+      {
+        "attack_type": "SQL Injection",
+        "attacker_ip": "8.8.8.8",
+        "evidence": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:32:50.756Z"
+        }
+      },
+      {
+        "attack_type": "SQL Injection",
+        "attacker_ip": "8.8.8.8",
+        "evidence": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:32:55.756Z"
+        }
+      },
+      {
+        "attack_type": "SQL Injection",
+        "attacker_ip": "8.8.8.8",
+        "evidence": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:33:13.226Z"
+        }
+      },
+      {
+        "attack_type": "SQL Injection",
+        "attacker_ip": "8.8.8.8",
+        "evidence": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:35:44.940Z"
+        }
+      },
+      {
+        "attack_type": "SQL Injection",
+        "attacker_ip": "8.8.8.8",
+        "evidence": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:36:54.711Z"
+        }
+      },
+      {
+        "attack_type": "SQL Injection",
+        "attacker_ip": "8.8.8.8",
+        "evidence": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:38:34.748Z"
+        }
+      },
+      {
+        "attack_type": "Cross-Site Scripting (XSS)",
+        "attacker_ip": "7.7.7.7",
+        "evidence": {
+          "source_ip": "7.7.7.7",
+          "payload": "<script>alert(1)</script>",
+          "time": "2025-12-23T06:45:49.727Z"
+        }
+      }
+    ],
+    "reasoning": "**SOC Report**\n\n**Detected Attacks Analysis**\n\nUpon reviewing the detected attacks, we notice a pattern of repeated SQL Injection attempts from a single IP address (8.8.8.8) and a single instance of Cross-Site Scripting (XSS) from a different IP address (7.7.7.7).\n\n**Severity Assignment**\n\nBased on the frequency and type of attacks, we assign an overall severity of **High**. The repeated SQL Injection attempts from the same IP address indicate a potential targeted attack, which raises concerns about the attacker's intentions and capabilities. Additionally, SQL Injection attacks can lead to unauthorized data access, modification, or deletion, making them a significant threat. The single instance of XSS, while less frequent, still poses a risk to users and the organization.\n\n**Action Decision**\n\nConsidering the severity and potential impact of the attacks, we decide to **Block** traffic from IP address 8.8.8.8. This IP address has demonstrated a clear pattern of malicious behavior, and blocking it will prevent further potential damage. For the IP address 7.7.7.7, associated with the XSS attack, we recommend **Monitor**ing its traffic closely. While a single instance of XSS may not warrant immediate blocking, continued monitoring will help detect any potential follow-up attacks or changes in behavior.\n\n**Reasoning**\n\nOur reasoning is based on the following factors:\n\n1. **Frequency and consistency**: The repeated SQL Injection attempts from the same IP address (8.8.8.8) suggest a targeted attack, which increases the severity and justifies a more aggressive response (blocking).\n2. **Attack type and potential impact**: SQL Injection attacks can have significant consequences, including data breaches or system compromise. Blocking the offending IP address mitigates this risk.\n3. **XSS attack**: While a single instance of XSS may not be as severe as the repeated SQL Injection attempts, it still poses a risk to users and the organization. Monitoring the associated IP address (7.7.7.7) allows for quick response to any follow-up attacks or changes in behavior.\n4. **Prevention and deterrence**: Blocking the IP address associated with the repeated SQL Injection attempts serves as a deterrent to potential attackers and prevents further malicious activity.\n\n**Recommendations**\n\n1. Continue to monitor the blocked IP address (8.8.8.8) for any changes in behavior or potential evasion attempts.\n2. Closely monitor traffic from the IP address (7.7.7.7) associated with the XSS attack for any signs of follow-up attacks or changes in behavior.\n3. Review and update security controls, such as web application firewalls (WAFs) and intrusion detection systems (IDS), to ensure they are effective in detecting and preventing similar attacks in the future."
+  },
+  {
+    "time": "2025-12-23T06:47:52.132Z",
+    "severity": "Critical",
+    "attacks": [
+      {
+        "type": "SQL Injection",
+        "ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:32:50.756Z"
+        }
+      },
+      {
+        "type": "SQL Injection",
+        "ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:32:55.756Z"
+        }
+      },
+      {
+        "type": "SQL Injection",
+        "ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:33:13.226Z"
+        }
+      },
+      {
+        "type": "SQL Injection",
+        "ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:35:44.940Z"
+        }
+      },
+      {
+        "type": "SQL Injection",
+        "ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:36:54.711Z"
+        }
+      },
+      {
+        "type": "SQL Injection",
+        "ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:38:34.748Z"
+        }
+      },
+      {
+        "type": "XSS",
+        "ip": "7.7.7.7",
+        "log": {
+          "source_ip": "7.7.7.7",
+          "payload": "<script>alert(1)</script>",
+          "time": "2025-12-23T06:45:49.727Z"
+        }
+      }
+    ],
+    "reasoning": "To classify the severity of the detected attacks, let's analyze the information provided:\n\n1. **SQL Injection Attacks from 8.8.8.8**: There are six instances of SQL Injection attacks originating from the same IP address, 8.8.8.8. SQL Injection is a serious attack vector that can lead to unauthorized access to sensitive data, modification of database structures, and potentially allow attackers to escalate privileges within a system. The fact that there are multiple attempts from the same IP suggests a concerted effort by an attacker to exploit vulnerabilities in the system.\n\n2. **XSS Attack from 7.7.7.7**: There is one instance of a Cross-Site Scripting (XSS) attack from the IP address 7.7.7.7. XSS attacks can compromise user sessions, deface websites, or redirect users to malicious sites. However, the impact of an XSS attack can vary widely depending on the specifics of the vulnerability and the system it's targeting.\n\n**Severity Classification:**\n\n- **SQL Injection Attacks (8.8.8.8)**: Given the repeated nature of these attacks from the same IP, indicating a potential for significant data breach or system compromise, and considering the severity of SQL Injection attacks, I would classify these as **Critical**. The repeated attempts suggest a high level of intent and potential capability to cause harm, warranting immediate attention and action to block the IP and review system vulnerabilities.\n\n- **XSS Attack (7.7.7.7)**: While XSS attacks are serious, this appears to be a singular incident without the repeated pattern seen with the SQL Injection attacks. However, XSS can still have significant impacts, especially if the targeted system has not been properly secured. I would classify this as **Medium** to **High**, leaning towards **High** due to the potential for significant impact if the attack is successful, especially in terms of user data compromise or system integrity. However, without additional context (such as the specifics of the vulnerability or the system's security posture), it's challenging to elevate this to Critical based solely on a single incident.\n\n**Recommendations:**\n\n- **Immediate Blockage of 8.8.8.8**: To prevent further SQL Injection attempts, it's crucial to block traffic from 8.8.8.8 at the firewall or network level as soon as possible.\n- **Investigate and Patch Vulnerabilities**: For both types of attacks, investigate the specific vulnerabilities that were targeted and apply patches or fixes to prevent future exploitation.\n- **Monitor for Further Attacks**: Continue to monitor the system for signs of further attacks, especially from the identified IPs, and be prepared to escalate security measures as needed.\n- **User Education and Awareness**: For XSS, part of the mitigation involves user education to prevent users from falling prey to social engineering tactics that might be used in conjunction with XSS attacks.\n\nBy taking these steps, the risk associated with these detected attacks can be significantly mitigated, protecting the system and its users from potential harm."
+  },
+  {
+    "time": "2025-12-23T06:48:09.034Z",
+    "severity": "High",
+    "attacks": [
+      {
+        "type": "SQL Injection",
+        "ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:32:50.756Z"
+        }
+      },
+      {
+        "type": "SQL Injection",
+        "ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:32:55.756Z"
+        }
+      },
+      {
+        "type": "SQL Injection",
+        "ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:33:13.226Z"
+        }
+      },
+      {
+        "type": "SQL Injection",
+        "ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:35:44.940Z"
+        }
+      },
+      {
+        "type": "SQL Injection",
+        "ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:36:54.711Z"
+        }
+      },
+      {
+        "type": "SQL Injection",
+        "ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:38:34.748Z"
+        }
+      },
+      {
+        "type": "XSS",
+        "ip": "7.7.7.7",
+        "log": {
+          "source_ip": "7.7.7.7",
+          "payload": "<script>alert(1)</script>",
+          "time": "2025-12-23T06:45:49.727Z"
+        }
+      },
+      {
+        "type": "SQL Injection",
+        "ip": "8.8.8.8",
+        "log": {
+          "source_ip": "8.8.8.8",
+          "payload": "' OR 1=1",
+          "time": "2025-12-23T06:47:53.960Z"
+        }
+      },
+      {
+        "type": "Brute Force",
+        "ip": "9.9.9.9",
+        "log": {
+          "source_ip": "9.9.9.9",
+          "payload": "login failed: invalid password",
+          "time": "2025-12-23T06:47:59.748Z"
+        }
+      },
+      {
+        "type": "XSS",
+        "ip": "7.7.7.7",
+        "log": {
+          "source_ip": "7.7.7.7",
+          "payload": "<script>alert(1)</script>",
+          "time": "2025-12-23T06:48:04.442Z"
+        }
+      }
+    ],
+    "reasoning": "To classify the severity of the detected attacks, we need to consider the type of attack, the frequency of the attack, and the potential impact on the system.\n\n1. **SQL Injection attacks from 8.8.8.8**: There are 7 instances of SQL Injection attacks from the same IP address (8.8.8.8). SQL Injection attacks can potentially allow an attacker to access, modify, or delete sensitive data in a database. The frequency of these attacks from the same IP address suggests a targeted and potentially sophisticated attack. **Severity: High**\n\n2. **XSS attacks from 7.7.7.7**: There are 2 instances of Cross-Site Scripting (XSS) attacks from the same IP address (7.7.7.7). XSS attacks can potentially allow an attacker to steal user data or take control of user sessions. While the frequency is lower compared to the SQL Injection attacks, XSS attacks can still have significant consequences. **Severity: Medium**\n\n3. **Brute Force attack from 9.9.9.9**: There is 1 instance of a Brute Force attack from IP address 9.9.9.9. Brute Force attacks involve attempting to guess passwords or encryption keys. While a single instance may not seem significant, Brute Force attacks can be a precursor to more serious attacks if successful. **Severity: Low**\n\n**Overall Classification:**\n\n- **8.8.8.8 (SQL Injection)**: High severity due to the high frequency and potential for significant data breaches.\n- **7.7.7.7 (XSS)**: Medium severity due to the potential for user data theft or session hijacking, but lower frequency.\n- **9.9.9.9 (Brute Force)**: Low severity due to the single instance and the nature of the attack, which, while concerning, does not immediately suggest a high level of sophistication or immediate danger.\n\n**Recommendations:**\n\n- **Immediate Block**: Block traffic from 8.8.8.8 to prevent further SQL Injection attempts.\n- **Monitoring**: Closely monitor traffic from 7.7.7.7 for any signs of increased XSS activity.\n- **Security Audit**: Perform a security audit to ensure that all systems are patched and that passwords are secure to mitigate the risk of Brute Force attacks.\n- **Incident Response**: Prepare an incident response plan in case the situation escalates or if there are signs of a more sophisticated attack."
+  },
+  {
+    "time": "2025-12-23T06:51:51.273Z",
+    "severity": "Critical",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": {
+          "SQL Injection": true
+        },
+        "count": 8
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": {
+          "XSS": true
+        },
+        "count": 2
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": {
+          "Brute Force": 1
+        },
+        "count": 1
+      }
+    ],
+    "reasoning": "To classify the severity of the detected attacks, we need more information about the nature of the attacks, the context in which they were detected, and the potential impact on the system or network. However, based on the information provided, which only includes the IP addresses of the sources of the attacks, we can make a general assessment.\n\n1. **IP Address \"8.8.8.8\"**: This is a well-known IP address belonging to Google's public DNS service. Seeing this IP address as a source of an attack is unusual because it's a service used by millions of users worldwide for resolving domain names. Unless there's a specific context indicating malicious activity originating from this IP (which would be highly unusual and likely indicative of a misconfiguration or a rare exploit), it's less likely to be a direct attack source.\n\n2. **IP Address \"7.7.7.7\"**: This IP address is not as immediately recognizable as \"8.8.8.8\" but could belong to any number of entities or services. Without additional context, it's difficult to assess the severity of an attack from this IP.\n\n3. **IP Address \"9.9.9.9\"**: This is another public DNS service provided by Quad9, a non-profit organization. Similar to \"8.8.8.8\", it's unusual for this IP to be the source of an attack, as it's primarily used for DNS resolution.\n\nGiven the lack of specific details about the nature of the attacks, the potential impact, and assuming these are not spoofed IP addresses (which could be the case in a sophisticated attack), the severity classification based solely on the IP addresses provided would lean towards **Low** for all three. This is because:\n\n- Two of the IP addresses belong to well-known, reputable DNS services, which are less likely to be the actual source of malicious activity.\n- There's no information provided about the type of attack, the volume of traffic, or the potential vulnerabilities exploited.\n- Without context, it's challenging to determine if these are actual attacks or merely benign traffic misclassified as malicious.\n\nHowever, in a real-world scenario, each incident should be thoroughly investigated to determine the actual severity, considering factors such as:\n\n- The type of attack (e.g., DDoS, malware, phishing).\n- The volume and persistence of the attack.\n- The potential vulnerabilities exploited.\n- The potential impact on the system or network.\n\nEach of these factors could elevate the severity classification to **Medium**, **High**, or even **Critical** if the attack poses a significant threat to the security, integrity, or availability of the system or data."
+  },
+  {
+    "time": "2025-12-23T06:52:49.900Z",
+    "severity": "Medium",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": {
+          "SQL Injection": true
+        },
+        "count": 8
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": {
+          "XSS": true
+        },
+        "count": 2
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": {
+          "Brute Force": 2
+        },
+        "count": 2
+      }
+    ],
+    "reasoning": "To classify the severity of the detected attacks, I'll need to consider the context and potential impact of each attack. However, based on the provided information, I can only assess the attacks based on the IP addresses.\n\nHere's my classification:\n\n1. **8.8.8.8**: This IP address is a public DNS server operated by Google. It's unlikely that an attack would originate from this IP, as it's a well-known and trusted service. If an attack is detected from this IP, it could be a case of IP spoofing or a misconfiguration. **Severity: Low**\n\n2. **7.7.7.7**: This IP address doesn't appear to be associated with any well-known services or organizations. Without more context, it's difficult to determine the severity of an attack from this IP. However, since it's not a known trusted IP, I'll classify it as **Medium**.\n\n3. **9.9.9.9**: This IP address is a public DNS server operated by Quad9, a non-profit organization. Similar to the first IP, it's unlikely that an attack would originate from this IP, as it's a trusted service. If an attack is detected from this IP, it could be a case of IP spoofing or a misconfiguration. **Severity: Low**\n\nIn general, the severity of an attack depends on various factors, such as:\n\n* The type of attack (e.g., DDoS, malware, phishing)\n* The potential impact on the targeted system or organization\n* The likelihood of the attack being successful\n* The potential damage or data loss\n\nSince the provided information only includes IP addresses, I've made a basic assessment based on the reputation and trustworthiness of each IP. In a real-world scenario, more context and information would be necessary to accurately classify the severity of each attack.\n\n**Classification Summary:**\n\n* 8.8.8.8: Low\n* 7.7.7.7: Medium\n* 9.9.9.9: Low\n\nPlease note that this classification is based on limited information and should be reviewed and updated as more context becomes available."
+  },
+  {
+    "time": "2025-12-23T06:55:42.386Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": {
+          "SQL Injection": true
+        },
+        "count": 8
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": {
+          "XSS": true
+        },
+        "count": 2
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": {
+          "Brute Force": 3
+        },
+        "count": 3
+      }
+    ],
+    "decision": {
+      "severity": "Critical",
+      "reasoning": "To classify the severity of the detected attacks, we need more information about the nature of the attacks, the context in which they were detected, and the potential impact on the system or network being protected. However, given the limited information provided, we can make a general assessment based on common practices in security operations centers (SOCs).\n\nThe information provided includes three IP addresses associated with detected attacks:\n1. **8.8.8.8** - This is a well-known IP address belonging to Google's public DNS service. It is highly unlikely that an attack would originate from this IP, as it is a critical infrastructure component of the internet. If an attack is detected from this IP, it could be a spoofing attempt or a misconfiguration, which might not directly indicate a high-severity threat but could be confusing or disruptive.\n   \n2. **7.7.7.7** - Without additional context, this IP address does not immediately correspond to a widely recognized service or known malicious actor. It could be a legitimate IP address that has been compromised or is being used for malicious purposes. The severity would depend on the nature of the attack and the potential vulnerability being exploited.\n\n3. **9.9.9.9** - Similar to 7.7.7.7, this IP address does not immediately correspond to a well-known service. It could be involved in malicious activities, but without more context, it's challenging to determine the severity of the threat.\n\nGiven the lack of specific details about the attacks (such as the type of attack, the targeted vulnerability, the potential impact, etc.), a general classification based solely on the IP addresses provided would lean towards a **Medium** severity. This classification is chosen because:\n\n- The involvement of a known public service IP (8.8.8.8) suggests potential spoofing or misconfiguration, which could be disruptive but may not directly indicate a targeted, high-impact attack.\n- The other IPs (7.7.7.7 and 9.9.9.9) could be indicative of malicious activity, but without knowing the specifics of the attacks, it's difficult to ascertain their potential impact.\n\n**Classification: Medium**\n\n**Reasoning:**\n- The detection of potential attacks from these IPs indicates some level of malicious or unauthorized activity.\n- The lack of clear indication that these are highly sophisticated or targeted attacks (which would suggest a High or Critical severity) or merely low-impact events (which would suggest a Low severity) leads to a Medium classification.\n- Further investigation is necessary to determine the actual severity and impact of these detected attacks."
+    }
+  },
+  {
+    "time": "2025-12-23T06:55:53.386Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": {
+          "SQL Injection": true
+        },
+        "count": 9
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": {
+          "XSS": true
+        },
+        "count": 2
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": {
+          "Brute Force": 3
+        },
+        "count": 3
+      }
+    ],
+    "decision": {
+      "severity": "Critical",
+      "reasoning": "To classify the severity of the detected attacks, we need more information about the nature of the attacks, the context in which they were detected, and the potential impact on the system or network being protected. However, given the limited information provided, we can make a general assessment based on common practices in security operations centers (SOCs).\n\nThe information provided includes three IP addresses associated with detected attacks:\n1. **8.8.8.8** - This is a well-known IP address belonging to Google's public DNS service. It's unlikely that an attack would originate from this IP, as it's a critical infrastructure component of the internet. If an attack is detected from this IP, it could be a spoofed attack or a misconfiguration, suggesting a potential **Low** severity due to the unlikely nature of the attack originating from this source.\n2. **7.7.7.7** - Without specific context, this IP address does not immediately correspond to a well-known service or infrastructure component like the first. It could be a legitimate IP address used by an attacker, suggesting a potential **Medium** severity, as it indicates a possible genuine attack attempt without immediate context of its impact or intent.\n3. **9.9.9.9** - Similar to the second IP, without additional context, this could be an IP address used by an attacker. The severity could also be considered **Medium** for the same reasons as the second IP.\n\nGiven the lack of detailed information about the attacks (such as the type of attack, the target, and the potential impact), a general classification based solely on the IP addresses provided would lean towards **Medium** for the unknown IPs (7.7.7.7 and 9.9.9.9) due to the potential for these to be actual attack sources, and **Low** for the known infrastructure IP (8.8.8.8) due to the unlikely nature of an attack originating from such a source.\n\nHowever, in a real-world scenario, the classification of attack severity would depend on a thorough analysis of the attack vectors, the potential vulnerabilities exploited, the impact on the system or data, and the intent of the attacker. This analysis would typically involve more detailed information than what is provided here. \n\n**Classification:**\n- **8.8.8.8**: Low\n- **7.7.7.7**: Medium\n- **9.9.9.9**: Medium\n\n**Explanation:**\nThe classification is based on the general nature of the IP addresses provided and the potential for them to be sources of attacks. The actual severity could vary widely based on additional context not provided in the scenario."
+    }
+  },
+  {
+    "time": "2025-12-23T06:56:29.499Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": {
+          "SQL Injection": true
+        },
+        "count": 10
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": {
+          "XSS": true
+        },
+        "count": 2
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": {
+          "Brute Force": 3
+        },
+        "count": 3
+      }
+    ],
+    "decision": {
+      "severity": "Critical",
+      "reasoning": "To classify the severity of the detected attacks, we need more information about the nature of the attacks, the context in which they were detected, and the potential impact on the system or network being protected. However, given the limited information provided, we can make a general assessment based on common practices in security operations centers (SOCs).\n\nThe information provided includes three IP addresses associated with detected attacks:\n1. **8.8.8.8** - This is a well-known IP address belonging to Google's public DNS service. It's unlikely that an attack would originate from this IP, as it's a critical infrastructure component of the internet. If an attack is detected from this IP, it could be a spoofed attack or a misconfiguration, suggesting a potential **Low** severity due to the unlikely nature of the attack originating from this source.\n2. **7.7.7.7** - Without specific context, this IP address does not immediately correspond to a well-known service or infrastructure component like the first. It could be a legitimate IP address from which an attack is being launched, suggesting a potential **Medium** severity, as it indicates a possible genuine attack vector that needs investigation.\n3. **9.9.9.9** - Similar to the second IP, without context, this could be an IP address from which an attack is being launched. Like the second IP, this suggests a potential **Medium** severity for the same reasons.\n\nGiven the lack of specific details about the nature of these attacks (e.g., type of attack, volume, potential impact), a general classification based solely on the IP addresses provided would be speculative. However, in a real-world scenario, the classification would depend on factors such as:\n- The type of attack (e.g., DDoS, malware, phishing).\n- The volume and persistence of the attack.\n- The potential impact on the system or network (e.g., data breach, service disruption).\n- The confidence in the attribution of the attack to the specified IP addresses.\n\n**Classification:**\n- **8.8.8.8**: Low (due to the unlikely nature of an attack originating from this IP, suggesting potential spoofing or misconfiguration).\n- **7.7.7.7** and **9.9.9.9**: Medium (as these could represent genuine attack vectors that require further investigation to determine severity and impact).\n\n**Explanation:**\nThe classification provided is based on the assumption that attacks from well-known infrastructure IPs like **8.8.8.8** are less likely to be genuine, suggesting a lower severity. Attacks from less identifiable IPs (**7.7.7.7** and **9.9.9.9**) are considered of medium severity as they could represent actual threats that need to be investigated further to understand their nature and potential impact. In a real-world scenario, the actual severity would depend on a detailed analysis of the attack vectors, potential vulnerabilities exploited, and the overall context of the detected activities."
+    }
+  },
+  {
+    "time": "2025-12-23T06:56:44.352Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": {
+          "SQL Injection": true
+        },
+        "count": 11
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": {
+          "XSS": true
+        },
+        "count": 2
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": {
+          "Brute Force": 3
+        },
+        "count": 3
+      }
+    ],
+    "decision": {
+      "severity": "Critical",
+      "reasoning": "To classify the severity of the detected attacks, we need to consider the context and potential impact of each attack. However, based on the provided information, we only have the IP addresses of the suspected attackers. Without additional details such as the type of attack, the target, or the potential damage, we can only make a general assessment.\n\nGiven the lack of specific information about the nature of these attacks, we'll have to rely on general principles of security and the reputation of the IP addresses involved. The IP addresses provided (8.8.8.8, 7.7.7.7, 9.9.9.9) are public DNS servers or could be used in various contexts, but without more details, we can't accurately determine their use in these attacks.\n\n1. **8.8.8.8** - This is a public DNS server operated by Google. It's unlikely that an attack would originate directly from this IP, as it's a well-known and heavily monitored service. If an attack appears to come from this IP, it could be spoofed or part of a larger, more complex attack scenario.\n\n2. **7.7.7.7** and **9.9.9.9** - These are not as widely recognized as 8.8.8.8 but could be used for similar services or could be part of a network not as heavily monitored. Without specific context, it's challenging to assess their involvement in an attack.\n\n**Classification:**\n\n- **8.8.8.8**: Given its nature as a public DNS server, if an attack is detected from this IP, it could indicate a sophisticated spoofing attempt or a misconfiguration. **Severity: Medium** to **High**, depending on the attack's nature and the potential for it to be a false flag or an actual vulnerability exploitation.\n\n- **7.7.7.7** and **9.9.9.9**: Without specific context, these could be part of a scanning attempt, a brute-force attack, or something more targeted. **Severity: Medium**, as they could represent either opportunistic scans or more targeted attacks, but without additional information, their impact is uncertain.\n\n**General Explanation:**\n\n- **Low Severity** would be assigned if the attacks were clearly benign or if they represented known, low-impact threats that the system is well-equipped to handle.\n- **Medium Severity** is appropriate for potential threats that could have some impact but are either not fully understood or do not immediately appear to pose a significant risk.\n- **High Severity** would be used for attacks that have a clear potential for significant damage or disruption.\n- **Critical Severity** would be reserved for attacks that are known to pose an immediate and significant threat to the system's integrity or confidentiality.\n\nIn this scenario, without more specific details about the attacks, **Medium** seems to be the most appropriate classification, acknowledging the potential for these to be either scanning attempts or more serious attacks, but lacking the information to elevate them to **High** or **Critical**."
+    }
+  },
+  {
+    "time": "2025-12-23T06:58:57.328Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": {
+          "SQL Injection": true
+        },
+        "count": 11
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": {
+          "XSS": true
+        },
+        "count": 2
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": {
+          "Brute Force": 3
+        },
+        "count": 3
+      }
+    ],
+    "decision": {
+      "severity": "Medium",
+      "reasoning": "To classify the severity of the detected attacks, I'll need to consider the context and potential impact of each attack. However, based on the provided information, I can only assess the attacks based on the IP addresses.\n\nHere's my classification:\n\n1. **8.8.8.8**: This IP address belongs to Google's public DNS service. It's unlikely that an attack would originate from this IP, as it's a well-known and trusted service. If an attack is detected from this IP, it could be a case of IP spoofing or a misconfiguration. **Severity: Low**\n\n2. **7.7.7.7**: This IP address doesn't appear to be associated with any well-known services or organizations. Without more context, it's difficult to determine the severity of an attack from this IP. However, since it's not a known trusted IP, I'll classify it as **Medium**.\n\n3. **9.9.9.9**: This IP address is a quad9 DNS service, which is a public DNS service provided by the Global Cyber Alliance. Similar to the 8.8.8.8 IP, it's unlikely that an attack would originate from this IP. If an attack is detected from this IP, it could be a case of IP spoofing or a misconfiguration. **Severity: Low**\n\nIn general, the severity of an attack depends on various factors, such as:\n\n* The type of attack (e.g., DDoS, malware, phishing)\n* The potential impact on the organization's systems and data\n* The likelihood of the attack being successful\n* The potential damage or loss caused by the attack\n\nBased on the limited information provided, I've classified the attacks as Low or Medium. However, a more detailed analysis of the attack vectors, potential impact, and other factors would be necessary to provide a more accurate severity classification.\n\n**Classification Summary:**\n\n* 8.8.8.8: Low\n* 7.7.7.7: Medium\n* 9.9.9.9: Low\n\nPlease note that this classification is based on limited information and should be reviewed and updated as more context becomes available."
+    }
+  },
+  {
+    "time": "2025-12-23T06:59:15.969Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": {
+          "SQL Injection": true
+        },
+        "count": 11
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": {
+          "XSS": true
+        },
+        "count": 2
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": {
+          "Brute Force": 3
+        },
+        "count": 3
+      }
+    ],
+    "decision": {
+      "severity": "Critical",
+      "reasoning": "To classify the severity of the detected attacks, we need more information about the nature of the attacks, such as the type of attack, the target, and the potential impact. However, based on the provided IP addresses alone, we can make some general observations.\n\nThe IP addresses listed (\"8.8.8.8\", \"7.7.7.7\", and \"9.9.9.9\") are public DNS servers or could be used in various contexts, but without additional context, it's challenging to determine the severity of the attacks directly from these addresses. \n\nHowever, for the sake of providing a structured response, let's consider a hypothetical scenario where these IP addresses are involved in attacks:\n\n1. **\"8.8.8.8\"** is a well-known public DNS server operated by Google. If an attack is originating from this IP, it could be a case of DNS amplification or a reflection attack, where the attacker spoofs the victim's IP address to make it appear as though the request came from the victim, overwhelming the victim's system with the response. The severity could range from Medium to High, depending on the scale and impact of the attack.\n\n2. **\"7.7.7.7\"** and **\"9.9.9.9\"** are not as widely recognized as \"8.8.8.8\" but could be used in similar or different types of attacks. Without specific details, it's speculative to assign a severity level. However, if these IPs are involved in targeted attacks, such as DDoS (Distributed Denial of Service) attacks, phishing, or malware distribution, the severity could be Medium to Critical, depending on the attack's sophistication and potential damage.\n\nGiven the lack of specific details about the nature of the attacks, a general classification based solely on the IP addresses provided would be speculative. However, in a real-world scenario, the severity classification would depend on factors such as:\n\n- **Type of Attack**: The nature of the attack (e.g., DDoS, phishing, malware) significantly influences the severity.\n- **Target**: Whether the target is a critical infrastructure, a business, or an individual affects the severity.\n- **Potential Impact**: The potential for data breach, financial loss, or disruption of services.\n- **Scale**: The number of systems or users affected.\n\n**Hypothetical Severity Classification** (based on the assumption of a DDoS or similar attack scenario):\n- **Low**: Unsuccessful attack attempts with minimal impact.\n- **Medium**: Successful attacks with limited impact, such as minor service disruption.\n- **High**: Significant attacks causing considerable disruption or data breach.\n- **Critical**: Large-scale, sophisticated attacks with severe impact, such as complete system compromise or significant financial loss.\n\n**Conclusion**: Without more detailed information about the attacks, it's challenging to accurately classify their severity. In a real-world scenario, a thorough analysis of the attack vectors, targets, and potential impacts would be necessary to determine the appropriate severity level."
+    }
+  },
+  {
+    "time": "2025-12-23T06:59:16.125Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": {
+          "SQL Injection": true
+        },
+        "count": 11
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": {
+          "XSS": true
+        },
+        "count": 2
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": {
+          "Brute Force": 3
+        },
+        "count": 3
+      }
+    ],
+    "decision": {
+      "severity": "Critical",
+      "reasoning": "To classify the severity of the detected attacks, we need to consider the context and potential impact of each attack. However, based on the provided information, we only have the IP addresses of the sources of the attacks. Without additional details such as the type of attack, the target, or the potential vulnerabilities exploited, we can only make a general assessment.\n\nGiven the lack of specific information about the nature of these attacks, we'll have to rely on general principles of security and the reputation of the IP addresses involved. The IP addresses provided (8.8.8.8, 7.7.7.7, 9.9.9.9) are publicly known and associated with different services:\n\n- **8.8.8.8** is a public DNS server operated by Google. It's unlikely that an attack would originate from this IP, as it's a well-known and heavily monitored service.\n- **7.7.7.7** and **9.9.9.9** are not as widely recognized in the same context as 8.8.8.8. Without specific context, these could potentially be associated with a variety of services or could be used in attacks.\n\nGiven this information, if we were to classify the severity based solely on the IP addresses provided and without additional context:\n\n1. **8.8.8.8**: If an attack is detected from this IP, it would be highly unusual and potentially indicative of a sophisticated attack or a misconfiguration. **Severity: High** (due to the unexpected nature and potential for advanced threats).\n2. **7.7.7.7** and **9.9.9.9**: Without specific context, these could be anything. If they are indeed sources of attacks, the severity would depend on the type of attack, the target's vulnerability, and the potential impact. **Severity: Medium** (as a default, acknowledging that more information is needed for a precise classification).\n\n**Explanation**:\n- **Low** severity attacks are typically those that have minimal potential impact or are easily mitigated.\n- **Medium** severity indicates a potential threat that could have significant impact but is not immediately critical or does not pose an imminent threat to the core operations or data.\n- **High** severity suggests a significant and potentially immediate threat that requires prompt attention to mitigate.\n- **Critical** severity indicates an ongoing or imminent attack that poses a high risk of significant damage or loss, requiring immediate action.\n\nIn this scenario, without more detailed information about the attacks, we lean towards caution, recognizing that the involvement of a public DNS service like Google's 8.8.8.8 is particularly noteworthy and warrants a higher severity classification due to its unexpected nature."
+    }
+  },
+  {
+    "time": "2025-12-23T06:59:22.003Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": {
+          "SQL Injection": true
+        },
+        "count": 12
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": {
+          "XSS": true
+        },
+        "count": 2
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": {
+          "Brute Force": 3
+        },
+        "count": 3
+      }
+    ],
+    "decision": {
+      "severity": "Medium",
+      "reasoning": "To classify the severity of the detected attacks, I'll need to consider the context and potential impact of each attack. However, with the provided information, I can only make general assumptions.\n\nBased on the IP addresses alone, it's challenging to determine the severity of the attacks. The IP addresses \"8.8.8.8\", \"7.7.7.7\", and \"9.9.9.9\" are public DNS servers or may be used for other legitimate purposes. Without additional context, such as the type of attack, traffic patterns, or targeted systems, it's difficult to accurately classify the severity.\n\nThat being said, here's a general classification based on the assumption that these IP addresses are being used for malicious activities:\n\n* **8.8.8.8**: This is a public DNS server operated by Google. If this IP address is being used for an attack, it could be a case of DNS amplification or reflection. Severity: **Medium**\n* **7.7.7.7**: This IP address is not a well-known public DNS server. Without additional context, it's challenging to determine the severity. Severity: **Low**\n* **9.9.9.9**: This is a public DNS server operated by Quad9. Similar to the Google DNS server, if this IP address is being used for an attack, it could be a case of DNS amplification or reflection. Severity: **Medium**\n\nPlease note that these classifications are speculative and may not accurately reflect the actual severity of the attacks. To make a more informed decision, I would need additional information, such as:\n\n* Type of attack (e.g., DDoS, malware, phishing)\n* Traffic patterns and volume\n* Targeted systems and potential impact\n* Any relevant security event logs or alerts\n\nWith more context, I can provide a more accurate classification of the severity of the detected attacks."
+    }
+  },
+  {
+    "time": "2025-12-23T07:06:51.581Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": {
+          "SQL Injection": true
+        },
+        "count": 13
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": {
+          "XSS": true
+        },
+        "count": 2
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": {
+          "Brute Force": 3
+        },
+        "count": 3
+      }
+    ],
+    "decision": {
+      "severity": "Critical",
+      "reasoning": "To classify the severity of the detected attacks, we need to consider the context and potential impact of each attack. However, based on the provided information, we only have the IP addresses of the suspected attackers. Without additional details such as the type of attack, the target, or the potential damage, we must rely on general principles of threat assessment.\n\n1. **IP Address \"8.8.8.8\"**: This is a well-known IP address belonging to Google's public DNS service. Seeing this IP address in the context of a detected attack could indicate a few things, such as a misconfiguration or an attempt to exploit a vulnerability in the DNS service. However, without more context, it's challenging to determine the severity. Given its reputation and widespread use, if this is indeed an attack, it could be considered **Medium** severity due to the potential for disruption or exploitation, but it's more likely a false positive or a benign event.\n\n2. **IP Address \"7.7.7.7\"**: This IP address is not as immediately recognizable as \"8.8.8.8\" but could belong to any number of entities. Without specific information about the nature of the attack or the owner of this IP, it's difficult to assess the severity. If this IP is involved in malicious activity, such as a DDoS attack or phishing, the severity could range from **Medium** to **High**, depending on the attack's impact and intent.\n\n3. **IP Address \"9.9.9.9\"**: This IP address is associated with Quad9, a public DNS service that also offers security features like malware blocking. Similar to \"8.8.8.8\", if this IP is flagged in the context of an attack, it might indicate an issue with the service itself or a misunderstanding in the detection mechanism. The severity, if it's indeed an attack, could be considered **Medium** for similar reasons as \"8.8.8.8\", but again, it's more likely not an attack.\n\nGiven the lack of specific details about the nature of these \"detected attacks\" and considering the IP addresses involved are primarily associated with public DNS services, it's reasonable to approach this situation with caution. The classification of severity for all three could be considered **Low** to **Medium** until more information is available to accurately assess the threat. This is because the primary concern would be the potential for these services to be used in attacks (such as DNS amplification attacks) rather than the services themselves being the target of an attack.\n\nHowever, in a real-world scenario, the severity classification would heavily depend on:\n- The type of attack detected (e.g., DDoS, phishing, exploit attempts).\n- The target of the attack (e.g., critical infrastructure, personal data).\n- The potential impact of the attack (e.g., data breach, service disruption).\n- The intent behind the attack (e.g., financial gain, disruption).\n\nWithout this crucial information, any severity classification would be speculative."
+    }
+  },
+  {
+    "time": "2025-12-23T07:06:51.739Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": {
+          "SQL Injection": true
+        },
+        "count": 13
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": {
+          "XSS": true
+        },
+        "count": 2
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": {
+          "Brute Force": 3
+        },
+        "count": 3
+      }
+    ],
+    "decision": {
+      "severity": "Critical",
+      "reasoning": "To classify the severity of the detected attacks, we need to consider the context and potential impact of each attack. However, based on the provided information, we only have the IP addresses of the suspected attackers. Without additional details such as the type of attack, the target, or the potential damage, we must rely on general principles of threat assessment.\n\n1. **IP Address \"8.8.8.8\"**: This is a well-known IP address belonging to Google's public DNS service. Seeing this IP address in the context of a detected attack could indicate a few things, such as a misconfiguration or an attempt to use a trusted service for malicious purposes (e.g., DNS tunneling). However, without more context, it's challenging to determine the intent. **Severity: Medium** (due to the potential for misuse of a trusted service).\n\n2. **IP Address \"7.7.7.7\"**: This IP address is not immediately recognizable as belonging to a specific well-known service or organization without further context. It could be a legitimate IP address being used for malicious purposes or a compromised host. **Severity: Medium** (due to the lack of clear information about the intent or the nature of the attack).\n\n3. **IP Address \"9.9.9.9\"**: This is another IP address that, without additional context, does not clearly indicate a specific threat level. It could be involved in a variety of activities, ranging from legitimate traffic to malicious attacks. **Severity: Medium** (similar reasoning as for \"7.7.7.7\").\n\nGiven the information provided, all detected attacks are classified as **Medium** severity. This classification is based on the assumption that these IP addresses are involved in suspicious activity, but without clear evidence of a significant, immediate threat (which would be **High** or **Critical**) or clear evidence that the activity is benign or of very low risk (which would be **Low**).\n\n**Explanation**:\n- **Low**: Typically, low-severity incidents are those that have minimal potential impact on the organization's operations or data. They might include minor policy violations or low-level probes that do not appear to be part of a more significant attack.\n- **Medium**: Medium-severity incidents have a potential impact but are not immediately critical. They could involve suspicious activity from known services, unknown IP addresses engaging in potentially malicious behavior, or other situations where the intent is not clearly malicious but warrants investigation.\n- **High**: High-severity incidents involve significant potential impact, such as confirmed data breaches, successful intrusions into sensitive areas of the network, or other activities that could lead to substantial financial loss, legal issues, or reputational damage.\n- **Critical**: Critical incidents are those that have an immediate and significant impact, requiring immediate attention to prevent or mitigate damage. Examples include large-scale data breaches, successful ransomware attacks, or any incident that immediately compromises critical systems or data.\n\nIn the context provided, without additional details, the incidents are considered **Medium** due to the lack of clear evidence indicating a higher or lower severity level. Further investigation would be necessary to accurately determine the severity and appropriate response."
+    }
+  },
+  {
+    "time": "2025-12-23T07:06:56.531Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": {
+          "SQL Injection": true
+        },
+        "count": 13
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": {
+          "XSS": true
+        },
+        "count": 2
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": {
+          "Brute Force": 3
+        },
+        "count": 3
+      }
+    ],
+    "decision": {
+      "severity": "Critical",
+      "reasoning": "To classify the severity of the detected attacks, we need more information about the nature of the attacks, the context in which they were detected, and the potential impact on the system or network being protected. However, given the limited information provided, we can make a general assessment based on common practices in security operations centers (SOCs).\n\nThe information provided includes three IP addresses associated with detected attacks:\n1. **8.8.8.8** - This is a well-known IP address belonging to Google's public DNS service. It's unlikely that an attack would originate from this IP, as it's a critical infrastructure component of the internet. If an attack is detected from this IP, it could be a spoofed attack or a misconfiguration, suggesting a potential **Low** severity due to the unlikely nature of the attack originating from this source.\n2. **7.7.7.7** - Without specific context, this IP address does not immediately correspond to a well-known service or infrastructure component like the first. It could be a legitimate IP address used by an attacker, suggesting a potential **Medium** severity, as it indicates a possible genuine attack attempt without immediate context on its impact or intent.\n3. **9.9.9.9** - Similar to the second IP, without additional context, this IP address does not correspond to widely recognized services. It could be another IP used in an attack, suggesting a **Medium** severity for the same reasons as the second IP.\n\nGiven the lack of detailed information about the attacks (such as the type of attack, the target, the potential damage, or whether these IPs are part of a larger campaign), a general classification based solely on the IP addresses provided would be speculative. However, in a real-world scenario, the classification would depend on:\n\n- **Type of Attack**: Was it a brute-force attempt, a malware distribution attempt, a DDoS attack, etc.?\n- **Target**: What was the target of the attack? Critical infrastructure, user data, etc.?\n- **Potential Impact**: Could the attack result in significant data loss, financial loss, or disruption of services?\n- **Frequency and Persistence**: Are these one-time events, or is there a pattern of repeated attacks from these or similar IPs?\n\nBased on typical considerations and without additional context, a cautious approach might classify these as **Medium** severity, acknowledging the potential for malicious activity without clear evidence of significant impact or intent. However, each incident should be evaluated based on its specific circumstances and the organization's risk tolerance and security posture. \n\n**Classification:**\n- **8.8.8.8**: Low (due to the unlikely nature of the attack originating from a known public DNS service)\n- **7.7.7.7** and **9.9.9.9**: Medium (indicating potential genuine attack attempts without immediate context on their impact or intent)\n\n**Note:** This assessment is highly speculative and based on limited information. In a real-world scenario, detailed analysis and context are crucial for accurate severity classification."
+    }
+  },
+  {
+    "time": "2025-12-23T07:09:21.242Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": {
+          "SQL Injection": true
+        },
+        "count": 13
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": {
+          "XSS": true
+        },
+        "count": 2
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": {
+          "Brute Force": 3
+        },
+        "count": 3
+      }
+    ],
+    "decision": {
+      "severity": "Critical",
+      "reasoning": "To classify the severity of the detected attacks, we need more information about the nature of the attacks, the context in which they were detected, and the potential impact on the system or network being protected. However, given the limited information provided, we can make a general assessment based on common practices in security operations centers (SOCs).\n\nThe information provided includes three IP addresses associated with detected attacks:\n1. **8.8.8.8** - This is a well-known IP address belonging to Google's public DNS service. It's unlikely that an attack would originate from this IP, as it's a critical infrastructure component of the internet. If an attack is detected from this IP, it could be a spoofed attack or a misconfiguration, suggesting a **Low** severity due to the unlikelihood of Google's DNS service being compromised for malicious activities.\n2. **7.7.7.7** - Without specific context, this IP address does not immediately correspond to a well-known service or infrastructure component like the first. It could be a legitimate IP address that has been compromised or is being used for malicious activities. Without additional context, this could be considered a **Medium** severity, as it indicates potential malicious activity but lacks specific details on the nature or impact of the attack.\n3. **9.9.9.9** - Similar to the second IP, this does not correspond to a widely recognized service or infrastructure. It could be a compromised system or a source of malicious activity. Like the second IP, this would be considered a **Medium** severity for the same reasons.\n\n**Classification Explanation:**\n- **Low (8.8.8.8):** Given the nature of this IP as a critical internet infrastructure component, any \"attack\" detected from this IP is likely either a false positive, spoofed, or a misconfiguration, suggesting a low risk.\n- **Medium (7.7.7.7 and 9.9.9.9):** These IPs do not correspond to well-known, critical infrastructure components. Their involvement in detected attacks could indicate compromised systems or actual malicious activity, warranting a medium severity classification due to the potential for impact, but lacking the specific details that would elevate them to higher severity levels.\n\n**Critical Considerations:**\n- The actual severity could be higher if the attacks are part of a larger, coordinated effort or if they have already breached defenses.\n- The nature of the attacks (e.g., DDoS, malware, phishing) and the systems targeted are crucial for a precise severity assessment.\n- Response actions should include verifying the attacks, assessing the impact, and taking appropriate mitigation measures based on the specific circumstances of each detected attack."
+    }
+  },
+  {
+    "time": "2025-12-23T07:09:25.076Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": {
+          "SQL Injection": true
+        },
+        "count": 13
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": {
+          "XSS": true
+        },
+        "count": 2
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": {
+          "Brute Force": 3
+        },
+        "count": 3
+      }
+    ],
+    "decision": {
+      "severity": "High",
+      "reasoning": "To classify the severity of the detected attacks, we need to consider the context and potential impact of each attack. However, based on the provided information, we only have the IP addresses of the attacks. Let's analyze them:\n\n1. **8.8.8.8**: This IP address is a public DNS server provided by Google. It's unlikely that an attack would originate from this IP, as it's a well-known and trusted service. If an attack is detected from this IP, it could be a case of IP spoofing or a misconfiguration.\n\n2. **7.7.7.7**: This IP address doesn't correspond to a well-known public service like the first one. Without additional context, it's difficult to determine the severity of an attack from this IP.\n\n3. **9.9.9.9**: This IP address is a public DNS server provided by Quad9, a non-profit organization. Similar to the first IP, it's unlikely that an attack would originate from this IP, as it's a trusted service.\n\nGiven the lack of context and assuming these are actual attack attempts (not misconfigurations or spoofing), we can make a general assessment based on the nature of the IPs involved:\n\n- **8.8.8.8** and **9.9.9.9** are public DNS servers. If attacks are indeed coming from these IPs, it could indicate a significant issue, such as a compromise of these services or sophisticated spoofing. However, without further evidence, this seems unlikely. **Severity: Low** (assuming it's more likely a false positive or misconfiguration than an actual attack from these IPs).\n\n- **7.7.7.7** is less straightforward. Without knowing the origin or context, it's harder to classify. However, since it doesn't correspond to a well-known public service, if an attack is detected from this IP, it could potentially be more serious. **Severity: Medium** (due to the unknown nature and potential for it being an actual attack source).\n\nIn summary, based solely on the IP addresses provided and without additional context:\n\n- **8.8.8.8**: Low\n- **7.7.7.7**: Medium\n- **9.9.9.9**: Low\n\nThese classifications are highly speculative and would require more detailed information about the nature of the detected attacks, the systems involved, and the potential impact to accurately assess the severity."
+    }
+  },
+  {
+    "time": "2025-12-23T07:09:28.794Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": {
+          "SQL Injection": true
+        },
+        "count": 13
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": {
+          "XSS": true
+        },
+        "count": 2
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": {
+          "Brute Force": 3
+        },
+        "count": 3
+      }
+    ],
+    "decision": {
+      "severity": "Medium",
+      "reasoning": "To classify the severity of the detected attacks, I'll need to consider the context and potential impact of each attack. However, based on the provided information, I can only assess the attacks based on the IP addresses.\n\nHere's my classification:\n\n1. **8.8.8.8**: This IP address belongs to Google's public DNS service. It's unlikely that an attack would originate from this IP, as it's a well-known and trusted service. **Severity: Low**\n2. **7.7.7.7**: This IP address doesn't appear to be associated with any well-known services or organizations. Without more context, it's difficult to determine the severity of an attack from this IP. **Severity: Medium**\n3. **9.9.9.9**: This IP address is a public DNS service provided by Quad9. Similar to the first IP, it's unlikely that an attack would originate from this IP, as it's a trusted service. **Severity: Low**\n\nOverall, the severity of these detected attacks is relatively low, as two of the IP addresses belong to trusted services. However, it's essential to investigate further to determine the nature of the attacks and the potential impact on your systems.\n\n**Classification:**\n\n* **8.8.8.8**: Low\n* **7.7.7.7**: Medium\n* **9.9.9.9**: Low\n\n**Recommendation:**\n\n* Monitor the traffic from **7.7.7.7** closely to determine the nature of the attack and take necessary actions to prevent potential harm.\n* Verify that the traffic from **8.8.8.8** and **9.9.9.9** is legitimate and expected, as these IP addresses belong to trusted services."
+    }
+  },
+  {
+    "time": "2025-12-23T07:14:13.431Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": {
+          "SQL Injection": true
+        },
+        "count": 13
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": {
+          "XSS": true
+        },
+        "count": 2
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": {
+          "Brute Force": 3
+        },
+        "count": 3
+      }
+    ],
+    "decision": {
+      "severity": "Medium",
+      "reasoning": "To classify the severity of the detected attacks, we need to consider the context and potential impact of each attack. However, based on the provided information, we only have the IP addresses of the suspected attackers. Without additional details such as the type of attack, the target, or the potential damage, we must rely on general principles of threat assessment.\n\n1. **IP Address \"8.8.8.8\"**: This is a well-known IP address belonging to Google's public DNS service. Seeing this IP address in the context of a detected attack could indicate a few things, such as a misconfiguration or a false positive, especially if your system is designed to interact with Google services. **Severity: Low**\n\n2. **IP Address \"7.7.7.7\"**: This IP address does not correspond to a widely recognized service like the first one. Without additional context, it's challenging to determine the nature of the interaction. It could be a legitimate service, a compromised host, or an actual attack. Given the lack of information, a cautious approach would be to consider this as potentially suspicious. **Severity: Medium**\n\n3. **IP Address \"9.9.9.9\"**: This IP address is associated with Quad9, a public DNS service that also offers security features like malware blocking. Similar to the first IP address, its appearance in a list of detected attacks might indicate a false positive or a need for tuning in your detection rules, especially if your network is supposed to interact with Quad9 services. **Severity: Low**\n\n**Explanation**:\n- The severity classification is based on the assumption that interactions with well-known, benign services (like Google's DNS or Quad9) are less likely to be malicious, especially if they are expected interactions.\n- The medium severity for \"7.7.7.7\" reflects the uncertainty and potential for this to be an actual attack or a misidentified legitimate interaction.\n- In a real-world scenario, additional factors such as the type of attack, the volume of traffic, the target within your network, and the presence of any malware or suspicious payloads would significantly influence the severity classification.\n\n**Recommendation**:\n- Review your network's expected interactions and adjust detection rules to minimize false positives, especially for known services like Google DNS and Quad9.\n- Investigate the \"7.7.7.7\" IP address further to determine if it represents a legitimate interaction or a potential threat.\n- Consider implementing a more detailed threat intelligence feed to help classify unknown IP addresses more accurately."
+    }
+  },
+  {
+    "time": "2025-12-23T07:14:26.518Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": {
+          "SQL Injection": true
+        },
+        "count": 14
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": {
+          "XSS": true
+        },
+        "count": 2
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": {
+          "Brute Force": 3
+        },
+        "count": 3
+      }
+    ],
+    "decision": {
+      "severity": "Critical",
+      "reasoning": "To classify the severity of the detected attacks, we need more information about the nature of the attacks, the context in which they were detected, and the potential impact on the system or network being protected. However, given the limited information provided, we can make a general assessment based on common practices in security operations centers (SOCs).\n\nThe information provided includes three IP addresses associated with detected attacks:\n1. **8.8.8.8** - This is a well-known IP address belonging to Google's public DNS service. It's unlikely that an attack would originate from this IP, as it's a critical infrastructure component of the internet. If an attack is detected from this IP, it could be a spoofed attack or a misconfiguration, suggesting a potential **Low** severity due to the unlikely nature of the attack originating from this source.\n2. **7.7.7.7** - Without specific context, this IP address does not immediately correspond to a well-known service or infrastructure component like the first. It could be a legitimate IP address used by an attacker, suggesting a potential **Medium** severity, as it indicates a possible genuine attack attempt without immediate context on its impact or intent.\n3. **9.9.9.9** - Similar to the second IP, without additional context, this could be an IP address used by an attacker. The severity could also be considered **Medium** for the same reasons as the second IP.\n\nGiven the lack of detailed information about the attacks (such as the type of attack, the target, the potential damage, or whether these IPs are part of a larger campaign), a general classification based solely on the IP addresses provided would lean towards **Medium** for the unknown IPs (**7.7.7.7** and **9.9.9.9**), considering they could represent actual attack attempts, and **Low** for **8.8.8.8**, given its unlikely origin as an attack source.\n\nHowever, in a real-world scenario, the classification would depend heavily on:\n- The type of attack detected (e.g., DDoS, malware, phishing).\n- The potential impact on the system or network.\n- Whether these IPs are known to be associated with malicious activities.\n- The volume and persistence of the attacks.\n\nWithout this critical context, the assessment remains speculative. In practice, a SOC decision agent would require more detailed information to accurately classify the severity of detected attacks."
+    }
+  },
+  {
+    "time": "2025-12-23T07:14:26.643Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": {
+          "SQL Injection": true
+        },
+        "count": 14
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": {
+          "XSS": true
+        },
+        "count": 2
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": {
+          "Brute Force": 3
+        },
+        "count": 3
+      }
+    ],
+    "decision": {
+      "severity": "Critical",
+      "reasoning": "To classify the severity of the detected attacks, we need to consider the context and potential impact of each attack. However, based on the provided information, we only have the IP addresses of the suspected attackers. Without additional details such as the type of attack, the target, or the potential damage, we must rely on general principles of threat assessment.\n\n1. **IP Address \"8.8.8.8\"**: This is a well-known IP address belonging to Google's public DNS service. Seeing this IP address in the context of a detected attack could indicate a few things, such as a misconfiguration or an attempt to use a trusted service for malicious purposes (e.g., DNS tunneling). However, without more context, it's challenging to determine the intent. **Severity: Medium** (due to the potential for misuse of a trusted service).\n\n2. **IP Address \"7.7.7.7\"**: This IP address does not correspond to a widely recognized service like the first one. Without additional context, it's difficult to assess the severity. It could be a compromised host, a scanning attempt, or something else entirely. **Severity: Medium** (due to the unknown nature of the threat).\n\n3. **IP Address \"9.9.9.9\"**: Similar to the second IP, this address is not immediately recognizable as belonging to a specific, well-known service that could be abused. It could represent a variety of threats, from scanning to more targeted attacks. **Severity: Medium** (for the same reasons as the second IP).\n\nGiven the lack of specific details about the nature of these \"detected attacks,\" it's prudent to classify them as **Medium** severity. This classification reflects the potential for these IPs to be involved in malicious activities without clear evidence of a high-impact or critical threat. \n\n**Critical** severity would typically be reserved for attacks that have a high potential for significant damage or disruption, such as ransomware attacks on critical infrastructure, large-scale data breaches, or attacks that could lead to physical harm. **High** severity might be used for attacks that have a significant potential impact but are currently contained or less likely to cause immediate harm. **Low** severity would be for minor threats with little potential for damage.\n\nIn a real-world scenario, the classification would depend on more detailed information about the attacks, including the type of attack, the systems targeted, and the potential consequences of a successful attack."
+    }
+  },
+  {
+    "time": "2025-12-23T07:14:27.055Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": {
+          "SQL Injection": true
+        },
+        "count": 14
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": {
+          "XSS": true
+        },
+        "count": 2
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": {
+          "Brute Force": 3
+        },
+        "count": 3
+      }
+    ],
+    "decision": {
+      "severity": "Critical",
+      "reasoning": "To classify the severity of the detected attacks, we need more information about the nature of the attacks, the context in which they were detected, and the potential impact on the system or network being protected. However, given the limited information provided, we can make a general assessment based on common practices in security operations centers (SOCs).\n\nThe information provided includes three IP addresses associated with detected attacks:\n1. **8.8.8.8** - This is a well-known IP address belonging to Google's public DNS service. It's unlikely that an attack would originate from this IP, as it's a critical infrastructure component of the internet. If an attack is detected from this IP, it could be a spoofed attack or a misconfiguration, suggesting a potential **Low** severity due to the unlikely nature of the attack originating from this source.\n2. **7.7.7.7** - Without specific context, this IP address does not immediately correspond to a well-known service or infrastructure component like the first. It could be a legitimate IP address used by an attacker, suggesting a potential **Medium** severity, as it indicates a possible genuine attack attempt without immediate context of its impact or intent.\n3. **9.9.9.9** - Similar to the second IP, without additional context, this could be an IP address used by an attacker. The severity could also be considered **Medium** for the same reasons as the second IP.\n\nGiven the lack of detailed information about the attacks (such as the type of attack, the target, the potential damage, or whether these IPs are part of a larger campaign), a general classification based solely on the IP addresses provided would lean towards **Medium** for the unknown IPs (**7.7.7.7** and **9.9.9.9**), considering they could represent actual attack attempts, and **Low** for **8.8.8.8**, given its unlikely origin as an attack source.\n\nHowever, in a real-world scenario, the classification would depend heavily on:\n- The type of attack detected (e.g., DDoS, malware, phishing).\n- The potential impact on the system or network.\n- The confidence in the detection method.\n- Any historical context of attacks from these IPs.\n\nWithout this critical information, the assessment remains speculative. In practice, a SOC would gather more details before making a severity classification, which could range from **Low** to **Critical**, depending on the specifics of the incident."
+    }
+  },
+  {
+    "time": "2025-12-23T07:21:12.723Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": {
+          "SQL Injection": true
+        },
+        "count": 14
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": {
+          "XSS": true
+        },
+        "count": 2
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": {
+          "Brute Force": 3
+        },
+        "count": 3
+      }
+    ],
+    "decision": {
+      "severity": "Critical",
+      "reasoning": "To classify the severity of the detected attacks, we need to consider the context and potential impact of each attack. However, based on the provided information, we only have the IP addresses of the suspected attackers. Without additional details such as the type of attack, the target, or the potential damage, we can only make a general assessment.\n\nGiven the lack of specific information about the nature of these attacks, we'll have to rely on general principles of threat assessment. Typically, the severity of an attack is classified based on its potential to cause harm, disrupt operations, or compromise sensitive information.\n\n1. **IP: 8.8.8.8** - This IP address is known to be a public DNS server operated by Google. Seeing this IP in a list of detected attacks could indicate a few things, such as a misconfiguration or an attempt to use a well-known service as a potential vector for an attack. However, without more context, it's difficult to assess the severity. **Severity: Low**\n\n2. **IP: 7.7.7.7** - This IP address does not correspond to a widely recognized public service like the first one. Without additional context, it's challenging to determine the intent or potential impact of an attack from this IP. It could be a scanning attempt, a brute-force attack, or something more sophisticated. **Severity: Medium**\n\n3. **IP: 9.9.9.9** - Similar to the second IP, this address does not immediately correspond to a well-known public service. The severity would depend on the nature of the attack, the systems targeted, and the potential vulnerabilities exploited. **Severity: Medium**\n\n**Explanation:**\n- **Low Severity (8.8.8.8):** Given its association with a public DNS service, an attack or suspicious activity from this IP might be more related to misuse of the service or a false positive rather than a direct, high-impact attack.\n- **Medium Severity (7.7.7.7 and 9.9.9.9):** These IPs do not immediately suggest a well-known service or common attack vector. Their impact could vary widely depending on the specifics of the attack, such as whether they are part of a larger campaign, the type of exploit used, or if they are merely reconnaissance efforts.\n\n**Critical Considerations:**\n- The actual severity could be higher if these IPs are part of a coordinated attack, are exploiting known vulnerabilities, or if the targeted systems are critical to operations or contain sensitive information.\n- The response should include further investigation to determine the nature of the attacks and implementing appropriate countermeasures to protect against future attacks.\n\n**Recommendation:**\n- Monitor these IPs closely for further suspicious activity.\n- Investigate the nature of the detected attacks to better understand the potential impact and necessary response.\n- Consider blocking these IPs temporarily if they are confirmed to be sources of malicious activity, and review security logs for any signs of intrusion or data breaches."
+    }
+  },
+  {
+    "time": "2025-12-23T07:21:12.754Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": {
+          "SQL Injection": true
+        },
+        "count": 14
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": {
+          "XSS": true
+        },
+        "count": 2
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": {
+          "Brute Force": 3
+        },
+        "count": 3
+      }
+    ],
+    "decision": {
+      "severity": "High",
+      "reasoning": "To classify the severity of the detected attacks, we need to consider the context and potential impact of each attack. However, based on the provided information, we only have the IP addresses of the sources of the attacks. Without additional details such as the type of attack, the target, or the potential damage, we can only make a general assessment.\n\nGiven the lack of specific information about the nature of these attacks, we can consider the following general factors to assess severity:\n\n1. **IP Address Reputation**: The reputation of the IP addresses involved. Known malicious IP addresses might indicate a higher severity.\n2. **Type of Attack**: The type of attack (e.g., DDoS, malware, phishing) which is not provided.\n3. **Target**: The importance and vulnerability of the target system or data.\n4. **Potential Impact**: The potential impact on the organization, including data loss, downtime, or financial loss.\n\nSince we don't have specific details about the attacks, let's consider a general approach:\n\n- **8.8.8.8** is a well-known IP address belonging to Google's public DNS service. It's unlikely to be the source of a malicious attack, but it could be spoofed or used in a reflection attack.\n- **7.7.7.7** and **9.9.9.9** are not as immediately recognizable as **8.8.8.8**, but without additional context, we cannot determine their legitimacy or malicious intent.\n\nGiven the information provided and the general nature of the question, a cautious approach would be to classify these detected attacks based on the assumption that they could potentially be malicious, but without clear evidence of their intent or impact:\n\n- **8.8.8.8**: Given its known legitimate use, if this IP is involved in an attack, it might be a case of IP spoofing or a reflection attack. Severity could be **Medium** due to the potential for misuse of a trusted service.\n- **7.7.7.7** and **9.9.9.9**: Without knowing the context or the nature of these attacks, and assuming they could be malicious, a cautious approach would be to classify them as **Medium** severity, acknowledging the potential for harm without clear evidence of their intent or impact.\n\n**Classification:**\n- **8.8.8.8**: Medium\n- **7.7.7.7**: Medium\n- **9.9.9.9**: Medium\n\n**Explanation:**\nThe classification as Medium severity is based on the lack of detailed information about the attacks. In a real-world scenario, the classification would depend on the specifics of the attack, including the type of attack, the systems targeted, and the potential or actual impact on the organization. Continuous monitoring and detailed analysis would be necessary to adjust the severity level as more information becomes available."
+    }
+  },
+  {
+    "time": "2025-12-23T07:21:20.096Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": {
+          "SQL Injection": true
+        },
+        "count": 15
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": {
+          "XSS": true
+        },
+        "count": 2
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": {
+          "Brute Force": 3
+        },
+        "count": 3
+      }
+    ],
+    "decision": {
+      "severity": "Critical",
+      "reasoning": "To classify the severity of the detected attacks, we need more information about the nature of the attacks, the context in which they were detected, and the potential impact on the system or network being protected. However, given the limited information provided, we can make a general assessment based on common practices in security operations centers (SOCs).\n\nThe information provided includes three IP addresses associated with detected attacks:\n1. **8.8.8.8** - This is a well-known IP address belonging to Google's public DNS service. It's unlikely that an attack would originate from this IP, as it's a critical infrastructure component of the internet. If an attack is detected from this IP, it could be a spoofed attack or a misconfiguration, suggesting a potential **Medium** severity due to the confusion and potential for widespread impact if not properly mitigated.\n\n2. **7.7.7.7** - Without specific context, this IP address does not immediately correspond to a well-known service or common attack vector. Attacks from unknown or less common sources can be more challenging to assess without additional context. However, the lack of immediate recognition might suggest this could be a targeted or less common attack vector, potentially indicating a **Medium** to **High** severity, depending on the nature of the attack and the system's vulnerability.\n\n3. **9.9.9.9** - Similar to 7.7.7.7, this IP address does not immediately correspond to a widely recognized service. The severity of an attack from this IP would depend heavily on the specifics of the attack, including the type of exploit, the potential for lateral movement within a network, and the value of the targeted assets. Without more information, this could also be considered **Medium** to **High** severity.\n\nGiven the lack of detailed information about the attacks (such as the type of attack, the targeted systems, and the potential impact), a general classification might lean towards **Medium** severity for all detected attacks. This classification reflects the potential for these incidents to escalate into more significant threats if not properly addressed but also acknowledges the absence of clear indicators of high or critical severity threats (such as attacks on critical infrastructure, data exfiltration attempts, or ransomware infections).\n\n**Classification:**\n- **8.8.8.8**: Medium\n- **7.7.7.7**: Medium to High\n- **9.9.9.9**: Medium to High\n\n**Recommendation:**\nFurther investigation is necessary to accurately determine the severity and potential impact of these detected attacks. This should include analyzing the type of attack, the systems targeted, the potential vulnerabilities exploited, and the capabilities of the attackers. Based on this deeper analysis, a more precise severity classification can be made, and appropriate mitigation and response strategies can be implemented."
+    }
+  },
+  {
+    "time": "2025-12-23T07:21:32.447Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": {
+          "SQL Injection": true
+        },
+        "count": 15
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": {
+          "XSS": true
+        },
+        "count": 2
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": {
+          "Brute Force": 5
+        },
+        "count": 5
+      }
+    ],
+    "decision": {
+      "severity": "Critical",
+      "reasoning": "To classify the severity of the detected attacks, we need to consider the context and potential impact of each attack. However, based on the provided information, we only have the IP addresses of the suspected attackers. Without additional details such as the type of attack, the target, or the potential damage, we must rely on general principles of threat assessment.\n\n1. **IP Address \"8.8.8.8\"**: This is a well-known IP address belonging to Google's public DNS service. Seeing this IP in a list of detected attacks could indicate a few things, such as a misconfiguration or a false positive, especially if your system is designed to block or flag traffic from known DNS services. **Severity: Low**\n\n2. **IP Address \"7.7.7.7\"**: This IP address does not correspond to a widely recognized service like the first one. Without more context, it's challenging to determine the nature of the attack or its potential impact. It could be a legitimate service, a compromised host, or an actual attack source. **Severity: Medium**\n\n3. **IP Address \"9.9.9.9\"**: This is another known IP address, belonging to Quad9, a public DNS service. Similar to the first IP, if your system is flagging this, it might be due to a misconfiguration or if the service is being used in a manner that triggers your detection rules. **Severity: Low**\n\nGiven the information provided:\n- **8.8.8.8** and **9.9.9.9** are likely false positives or misconfigurations since they are public DNS services, classified as **Low** severity.\n- **7.7.7.7** lacks context but doesn't immediately correspond to a known, benign service, so it's classified as **Medium** severity, warranting further investigation.\n\n**Critical** or **High** severity classifications would typically require evidence of significant potential or actual harm, such as data breaches, ransomware attacks, or other forms of malicious activity that directly threaten the security or integrity of systems or data. **Medium** severity suggests a potential threat that requires investigation to determine its impact or legitimacy. **Low** severity indicates a likely false positive or minimal threat."
+    }
+  },
+  {
+    "time": "2025-12-23T07:21:46.911Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": {
+          "SQL Injection": true
+        },
+        "count": 15
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": {
+          "XSS": true
+        },
+        "count": 2
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": {
+          "Brute Force": 5
+        },
+        "count": 5
+      }
+    ],
+    "decision": {
+      "severity": "Critical",
+      "reasoning": "To classify the severity of the detected attacks, we need to consider the context and potential impact of each attack. However, based on the provided information, we only have the IP addresses of the suspected attackers. Without additional details such as the type of attack, the target, or the potential damage, we can only make a general assessment.\n\nGiven the lack of specific information about the nature of these attacks, I will provide a general classification based on common practices in cybersecurity. This classification is speculative and may not accurately reflect the actual severity of the attacks without further context.\n\n1. **IP: 8.8.8.8** - This IP address is known to be a public DNS server operated by Google. Seeing this IP as a source of an \"attack\" could indicate a few things, such as a misconfiguration, a reflection attack (where an attacker spoofs this IP to make it seem like the attack is coming from Google's DNS), or it could be a false positive. **Severity: Low to Medium**, depending on the context of the \"attack.\"\n\n2. **IP: 7.7.7.7** - Without specific context, this IP address does not immediately correspond to a well-known service or common attack vector that is publicly recognized. It could be a legitimate server or a compromised host being used for malicious activities. **Severity: Medium**, due to the unknown nature of the attack and the potential for it to be either benign or malicious.\n\n3. **IP: 9.9.9.9** - This IP address is known to be a public DNS server operated by Quad9, a non-profit organization. Similar to the 8.8.8.8 IP, if this is flagged as an attack, it could indicate a misconfiguration, a reflection attack, or a false positive. **Severity: Low to Medium**, for similar reasons as the 8.8.8.8 IP.\n\n**General Classification:**\n- **Low**: If these are false positives or misconfigurations with no actual malicious intent or impact.\n- **Medium**: If these represent actual attack attempts but with limited potential for damage or if they are part of a larger, less targeted campaign.\n- **High/Critical**: Only if there is evidence that these attacks are highly targeted, sophisticated, or have already resulted in significant breaches or damage, which is not indicated by the information provided.\n\n**Conclusion:**\nWithout more specific details about the nature of these \"attacks,\" the most prudent classification based on the information given would be **Medium** for all, acknowledging that the actual severity could be higher or lower depending on the specifics of the situation. It's essential to investigate each incident thoroughly to determine the actual intent and impact."
+    }
+  },
+  {
+    "time": "2025-12-23T07:22:27.414Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": {
+          "SQL Injection": true
+        },
+        "count": 15
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": {
+          "XSS": true
+        },
+        "count": 2
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": {
+          "Brute Force": 5
+        },
+        "count": 5
+      }
+    ],
+    "decision": {
+      "severity": "Low",
+      "reasoning": "To classify the severity of the detected attacks, I'll need to consider the context and available information. Since the provided data only includes IP addresses, I'll make some general assumptions.\n\nThe IP addresses \"8.8.8.8\", \"7.7.7.7\", and \"9.9.9.9\" are public DNS servers or reserved IP addresses. \n\n- \"8.8.8.8\" is a public DNS server provided by Google.\n- \"7.7.7.7\" and \"9.9.9.9\" are not as widely recognized but could be used for similar purposes or be part of a testing range.\n\nGiven this information, I would classify the severity of these detected \"attacks\" as **Low**.\n\nHere's why:\n1. **Lack of malicious intent**: These IP addresses are not typically associated with malicious activities. They are more likely to be related to legitimate traffic, such as DNS queries.\n2. **Insufficient information**: Without additional context, such as the type of attack, traffic patterns, or targeted systems, it's challenging to determine the severity of the incident.\n3. **Potential for false positives**: The detection of these IP addresses might be a false positive, especially if the system is not properly configured or if there are issues with the detection rules.\n\nTo accurately determine the severity, I would need more information about the detected attacks, such as:\n- The type of attack (e.g., DDoS, malware, phishing)\n- The targeted systems or services\n- The volume and frequency of the traffic\n- Any other relevant context\n\nWith this additional information, a more informed decision can be made about the severity of the detected attacks."
+    }
+  },
+  {
+    "time": "2025-12-23T08:15:23.345Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "brute": 0,
+        "types": [
+          "SQL Injection"
+        ]
+      },
+      {
+        "ip": "7.7.7.7",
+        "brute": 0,
+        "types": [
+          "XSS"
+        ]
+      },
+      {
+        "ip": "9.9.9.9",
+        "brute": 5,
+        "types": [
+          "Brute Force"
+        ]
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T08:15:23.380Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "brute": 0,
+        "types": [
+          "SQL Injection"
+        ]
+      },
+      {
+        "ip": "7.7.7.7",
+        "brute": 0,
+        "types": [
+          "XSS"
+        ]
+      },
+      {
+        "ip": "9.9.9.9",
+        "brute": 5,
+        "types": [
+          "Brute Force"
+        ]
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T08:15:23.635Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "brute": 0,
+        "types": [
+          "SQL Injection"
+        ]
+      },
+      {
+        "ip": "7.7.7.7",
+        "brute": 0,
+        "types": [
+          "XSS"
+        ]
+      },
+      {
+        "ip": "9.9.9.9",
+        "brute": 5,
+        "types": [
+          "Brute Force"
+        ]
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T08:15:27.940Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "brute": 0,
+        "types": [
+          "SQL Injection"
+        ]
+      },
+      {
+        "ip": "7.7.7.7",
+        "brute": 0,
+        "types": [
+          "XSS"
+        ]
+      },
+      {
+        "ip": "9.9.9.9",
+        "brute": 5,
+        "types": [
+          "Brute Force"
+        ]
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T08:15:28.220Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "brute": 0,
+        "types": [
+          "SQL Injection"
+        ]
+      },
+      {
+        "ip": "7.7.7.7",
+        "brute": 0,
+        "types": [
+          "XSS"
+        ]
+      },
+      {
+        "ip": "9.9.9.9",
+        "brute": 5,
+        "types": [
+          "Brute Force"
+        ]
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T08:18:34.849Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "brute": 0,
+        "types": [
+          "SQL Injection"
+        ]
+      },
+      {
+        "ip": "7.7.7.7",
+        "brute": 0,
+        "types": [
+          "XSS"
+        ]
+      },
+      {
+        "ip": "9.9.9.9",
+        "brute": 5,
+        "types": [
+          "Brute Force"
+        ]
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T08:25:09.736Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": {
+          "SQL Injection": true
+        },
+        "count": 15
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": {
+          "XSS": true
+        },
+        "count": 2
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": {
+          "Brute Force": 5
+        },
+        "count": 5
+      }
+    ],
+    "decision": {
+      "severity": "High",
+      "reasoning": "To classify the severity of the detected attacks, we need to consider the context and potential impact of each attack. However, based on the provided information, we only have the IP addresses of the suspected attackers. Without additional details such as the type of attack, the target, or the potential damage, we must rely on general principles of threat assessment.\n\n1. **IP Address \"8.8.8.8\"**: This is a well-known IP address belonging to Google's public DNS service. Seeing this IP address in the context of a detected attack could indicate a few things, such as a misconfiguration or an attempt to exploit a vulnerability in the DNS service. However, without more context, it's challenging to determine the intent or severity. Given its reputation and common use, if this is indeed an attack, it might be classified as **Medium** due to the potential for it being a false positive or a minor issue, but it warrants investigation.\n\n2. **IP Address \"7.7.7.7\"**: This IP address is not as immediately recognizable as \"8.8.8.8\" but could belong to any number of entities. Without specific information on the nature of the attack or the owner of this IP, it's difficult to assess the severity. However, unknown or unrecognized sources attempting to interact with your system in a way that triggers detection mechanisms could be considered potentially more dangerous due to the lack of clear intent or identity. Thus, this could be classified as **Medium to High**, depending on the actions associated with this IP address.\n\n3. **IP Address \"9.9.9.9\"**: This is another IP address that, like \"7.7.7.7\", does not immediately indicate a well-known service or entity without further context. Similar to \"7.7.7.7\", the severity would depend on the actions and intent behind the detected activity. If this IP is involved in malicious activity such as scanning, exploit attempts, or data exfiltration, it could be considered **High**.\n\nGiven the lack of detailed information about the nature of these detected attacks, a cautious approach would be to classify them based on potential risk and the need for further investigation:\n\n- **8.8.8.8**: Medium\n- **7.7.7.7**: Medium to High\n- **9.9.9.9**: High\n\nThese classifications are based on the principle of caution and the recognition that without clear context, unknown or potentially malicious activities should be treated with a higher level of concern. Each of these incidents should be investigated further to determine the actual severity and appropriate response."
+    }
+  },
+  {
+    "time": "2025-12-23T08:25:18.118Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": {
+          "SQL Injection": true
+        },
+        "count": 15
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": {
+          "XSS": true
+        },
+        "count": 2
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": {
+          "Brute Force": 6
+        },
+        "count": 6
+      }
+    ],
+    "decision": {
+      "severity": "Medium",
+      "reasoning": "To classify the severity of the detected attacks, we need to consider the context and potential impact of each attack. However, based on the provided information, we only have the IP addresses of the suspected attackers. Without additional details such as the type of attack, the target, or the potential damage, we must rely on general principles of threat assessment.\n\n1. **IP Address \"8.8.8.8\"**: This IP address is known to be a public DNS server operated by Google. Seeing this IP address in the context of a detected attack could indicate a few things, such as a misconfiguration or an attempt to exploit DNS services. However, without more context, it's challenging to determine the severity. Given its public nature and potential for benign traffic, I would initially classify this as **Low** severity, assuming it's not part of a larger, more complex attack pattern.\n\n2. **IP Address \"7.7.7.7\"**: This IP address does not correspond to a widely recognized public service like the first one. Without additional information, it's difficult to assess the intent or nature of the traffic from this IP. It could be a legitimate server, a compromised host, or an attacker. Given the lack of context, a cautious approach would be to classify this as **Medium** severity, acknowledging that it could potentially be part of a malicious activity without clear evidence.\n\n3. **IP Address \"9.9.9.9\"**: Similar to the second IP, this address (\"9.9.9.9\") is known to be associated with Quad9, a public DNS service. Like the first IP, its appearance in a list of detected attacks could indicate either legitimate DNS traffic or an attempt to exploit DNS services for malicious purposes. Without more specific information about the nature of the detected activity, I would classify this as **Low** severity for similar reasons as the first IP, considering its public and potentially benign nature.\n\n**Summary**:\n- **8.8.8.8**: Low\n- **7.7.7.7**: Medium\n- **9.9.9.9**: Low\n\n**Explanation**: The classification is based on the known uses of these IP addresses and the assumption that they are not part of a more complex or targeted attack without additional context. Public DNS servers like those associated with \"8.8.8.8\" and \"9.9.9.9\" are commonly interacted with and might not necessarily indicate malicious activity without further evidence. The \"7.7.7.7\" IP, lacking clear identification with a public service, is treated with more caution and classified as Medium severity due to the uncertainty surrounding its activity. \n\n**Note**: Actual severity classification would require more detailed information about the attacks, including the type of attack, targeted systems, and potential impact on the organization's security and operations."
+    }
+  },
+  {
+    "time": "2025-12-23T08:25:22.308Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": {
+          "SQL Injection": true
+        },
+        "count": 16
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": {
+          "XSS": true
+        },
+        "count": 2
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": {
+          "Brute Force": 6
+        },
+        "count": 6
+      }
+    ],
+    "decision": {
+      "severity": "Critical",
+      "reasoning": "To classify the severity of the detected attacks, we need to consider the context and potential impact of each attack. However, based on the provided information, we only have the IP addresses of the suspected attackers. Without additional details such as the type of attack, the target, or the potential damage, we must rely on general principles of threat assessment.\n\n1. **IP Address \"8.8.8.8\"**: This IP address is known to be a public DNS server operated by Google. Seeing this IP address in the context of a detected attack could indicate a few things, such as a misconfigured system attempting to use this DNS server inappropriately, or it could be a false positive. Given its public nature and the fact that it's a service provider's IP, the severity might be considered **Low** unless there's a specific context suggesting malicious intent that's not immediately apparent.\n\n2. **IP Address \"7.7.7.7\"**: This IP address does not correspond to a widely recognized public service like the first one. Without additional context, it's difficult to assess the severity. It could be a legitimate IP address from which an attack is being launched, or it could be a spoofed address. Assuming it's not a known malicious IP (without access to current threat intelligence), the severity could be considered **Medium**, as it represents an unknown entity that may or may not pose a significant threat.\n\n3. **IP Address \"9.9.9.9\"**: Similar to the second IP address, this does not immediately correspond to a well-known public service. It could be a legitimate or spoofed IP address involved in an attack. Like the second IP, without more context, the severity would be **Medium**.\n\n**Classification Explanation**:\n- **Low Severity (8.8.8.8)**: Given its association with a public DNS service, unless there's specific context indicating malicious activity, this is likely to be a low-risk event.\n- **Medium Severity (7.7.7.7 and 9.9.9.9)**: These IP addresses are less immediately recognizable as belonging to public services or known entities. Their involvement in detected attacks warrants further investigation to determine their legitimacy and the nature of the threat.\n\n**Critical Considerations**:\n- The actual severity could be higher if these IP addresses are involved in sophisticated attacks, are part of a larger campaign, or if they have successfully breached security measures.\n- The lack of detailed information about the nature of the attacks, the systems targeted, and the potential vulnerabilities exploited limits the ability to accurately assess the severity.\n\n**Recommendation**:\n- Further investigation is necessary to accurately classify the severity of these detected attacks.\n- Utilize threat intelligence feeds to determine if these IP addresses are known to be associated with malicious activities.\n- Analyze network logs and system events to understand the scope and potential impact of the detected attacks."
+    }
+  },
+  {
+    "time": "2025-12-23T08:25:27.564Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": {
+          "SQL Injection": true
+        },
+        "count": 16
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": {
+          "XSS": true
+        },
+        "count": 2
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": {
+          "Brute Force": 6
+        },
+        "count": 6
+      }
+    ],
+    "decision": {
+      "severity": "Medium",
+      "reasoning": "To classify the severity of the detected attacks, I'll need to consider the context and potential impact of each attack. However, based on the provided information, I can only assess the severity based on the IP addresses, which may not be sufficient for a comprehensive evaluation.\n\nHere's my assessment:\n\n1. **8.8.8.8**: This IP address is a public DNS server operated by Google. It's unlikely that an attack would originate from this IP, as it's a well-known and trusted service. If an attack is detected from this IP, it could be a case of IP spoofing or a misconfiguration. **Severity: Low**\n\n2. **7.7.7.7**: This IP address is not a well-known or reserved IP address. Without additional context, it's difficult to determine the severity of an attack from this IP. It could be a legitimate IP address or a compromised host. **Severity: Medium**\n\n3. **9.9.9.9**: This IP address is a public DNS server operated by Quad9. Similar to the first IP address, it's unlikely that an attack would originate from this IP, as it's a well-known and trusted service. If an attack is detected from this IP, it could be a case of IP spoofing or a misconfiguration. **Severity: Low**\n\nIn general, the severity of an attack depends on various factors, such as:\n\n* The type of attack (e.g., DDoS, malware, phishing)\n* The potential impact on the targeted system or network\n* The likelihood of the attack being successful\n* The potential damage or data breach\n\nBased on the limited information provided, I've classified the severity of the detected attacks as follows:\n\n* **8.8.8.8**: Low\n* **7.7.7.7**: Medium\n* **9.9.9.9**: Low\n\nPlease note that a more comprehensive evaluation would require additional context, such as the type of attack, network logs, and system configurations."
+    }
+  },
+  {
+    "time": "2025-12-23T08:25:27.829Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": {
+          "SQL Injection": true
+        },
+        "count": 16
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": {
+          "XSS": true
+        },
+        "count": 2
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": {
+          "Brute Force": 6
+        },
+        "count": 6
+      }
+    ],
+    "decision": {
+      "severity": "Critical",
+      "reasoning": "To classify the severity of the detected attacks, we need to consider the context and potential impact of each attack. However, based on the provided information, we only have the IP addresses of the suspected attackers. Without additional details such as the type of attack, the target, or the potential damage, we must rely on general principles of threat assessment.\n\n1. **IP Address \"8.8.8.8\"**: This is a well-known IP address belonging to Google's public DNS service. Seeing this IP in a list of detected attacks could indicate a few things, such as a misconfiguration or a false positive, especially if your system is designed to block or flag traffic from known DNS services. **Severity: Low**\n\n2. **IP Address \"7.7.7.7\"**: This IP address does not correspond to a widely recognized service like the first one. Without more context, it's difficult to assess the severity. It could be a legitimate service, a compromised host, or an actual attacker. Given the lack of information, a cautious approach would be to consider it potentially more serious than a known service like Google's DNS. **Severity: Medium**\n\n3. **IP Address \"9.9.9.9\"**: This is another IP address that doesn't immediately correspond to a well-known, benign service like \"8.8.8.8\". Similar to \"7.7.7.7\", without additional context, it's challenging to determine the intent or nature of the traffic from this IP. However, like \"7.7.7.7\", it warrants a cautious stance. **Severity: Medium**\n\nGiven the information provided:\n- **8.8.8.8** is likely a false positive or misconfiguration, hence **Low** severity.\n- **7.7.7.7** and **9.9.9.9** are less clear but do not immediately appear to be from known, benign sources, suggesting a **Medium** severity due to the uncertainty and potential for malicious activity.\n\n**Critical** or **High** severity classifications would typically require evidence of significant potential or actual harm, such as successful breaches, malware infections, or denial-of-service attacks, which are not indicated here. **Medium** reflects a cautious stance due to the unknown nature of the traffic, while **Low** for \"8.8.8.8\" reflects its known, benign use."
+    }
+  },
+  {
+    "time": "2025-12-23T08:25:31.312Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": {
+          "SQL Injection": true
+        },
+        "count": 16
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": {
+          "XSS": true
+        },
+        "count": 2
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": {
+          "Brute Force": 6
+        },
+        "count": 6
+      }
+    ],
+    "decision": {
+      "severity": "Critical",
+      "reasoning": "To classify the severity of the detected attacks, we need more information about the nature of the attacks, the context in which they were detected, and the potential impact on the system or network being protected. However, given the limited information provided, we can make a general assessment based on common practices in security operations centers (SOCs).\n\nThe detected attacks are identified by their source IP addresses:\n- `8.8.8.8` is a well-known IP address belonging to Google's public DNS service. Traffic from this IP is typically expected and not usually considered malicious unless it's part of a larger, more complex attack pattern.\n- `7.7.7.7` and `9.9.9.9` are not as immediately recognizable as belonging to a specific, well-known service like Google's DNS. Without additional context, these could potentially be more suspicious, depending on the nature of the traffic and the systems they are interacting with.\n\nGiven this information, here's a preliminary classification:\n\n1. **`8.8.8.8`**: If the traffic from this IP is consistent with expected DNS query behavior and does not exhibit any unusual patterns (such as a high volume of queries that could indicate a DNS amplification attack), the severity could be classified as **Low**. This is because Google's DNS service is a legitimate and widely used service, and traffic to or from this IP is generally not indicative of a malicious attack without additional context.\n\n2. **`7.7.7.7` and `9.9.9.9`**: Without knowing the nature of these IPs (whether they are part of a known service, a compromised host, or a command and control server), it's challenging to classify their severity accurately. However, if these IPs are not recognized as part of a legitimate service and are initiating unexpected or unauthorized connections, they could potentially be classified as **Medium** to **High**, depending on the specific actions they are attempting (e.g., scanning, login attempts, data exfiltration attempts).\n\n**Critical** severity would typically be reserved for situations where an attack is known to be highly sophisticated, is currently ongoing, and has a high potential for significant impact (e.g., a ransomware attack that has already begun encrypting files, a zero-day exploit being used against a critical system).\n\nIn summary, without more detailed information about the nature of the detected attacks (such as the type of traffic, the target systems, and any attempted actions), we can only make a very preliminary assessment:\n- **Low** for `8.8.8.8` if the traffic is consistent with normal DNS query behavior.\n- **Medium** to **High** for `7.7.7.7` and `9.9.9.9`, depending on the specifics of the traffic and attempted actions, as these are less immediately recognizable and could potentially be part of a malicious campaign.\n\nFurther investigation, including analyzing traffic patterns, checking for known vulnerabilities, and assessing system logs, would be necessary to make a more accurate classification."
+    }
+  },
+  {
+    "time": "2025-12-23T08:25:35.754Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": {
+          "SQL Injection": true
+        },
+        "count": 16
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": {
+          "XSS": true
+        },
+        "count": 2
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": {
+          "Brute Force": 6
+        },
+        "count": 6
+      }
+    ],
+    "decision": {
+      "severity": "Critical",
+      "reasoning": "To classify the severity of the detected attacks, we need more information about the nature of the attacks, the context in which they were detected, and the potential impact on the system or network being protected. However, given the limited information provided, we can make a general assessment based on common practices in security operations centers (SOCs).\n\nThe information provided includes three IP addresses associated with detected attacks:\n1. **8.8.8.8** - This is a well-known IP address belonging to Google's public DNS service. It's unlikely that an attack would originate from this IP, as it's a critical infrastructure component of the internet. If an attack is detected from this IP, it could be a spoofed attack or a misconfiguration, suggesting a **Low** severity due to the unlikelihood of Google's DNS service being compromised for malicious activities.\n2. **7.7.7.7** - Without specific context, this IP address does not immediately correspond to a well-known service or infrastructure. The severity of an attack from this IP would depend on the nature of the attack (e.g., brute force, malware, DDoS) and the target's vulnerability. Assuming it's a generic attack without specific context, this could be classified as **Medium** severity, as it could represent a variety of threats without clear indication of high impact.\n3. **9.9.9.9** - Similar to 7.7.7.7, this IP address does not correspond to a widely recognized service. The Quad9 DNS service uses this IP, offering DNS services with built-in security features. Like the first case, if an attack is detected from this IP, it might be spoofed or indicate a misconfiguration, suggesting a **Low** severity for similar reasons as 8.8.8.8.\n\nGiven the lack of detailed information about the attacks (such as the type of attack, the target, and the potential impact), a cautious approach would be to classify these detected attacks based on the assumption that they are not highly sophisticated or targeted attacks, which would require more specific details to assess accurately.\n\n- **8.8.8.8**: **Low** (Potential spoofing or misconfiguration)\n- **7.7.7.7**: **Medium** (Generic attack without clear context)\n- **9.9.9.9**: **Low** (Similar reasoning as 8.8.8.8, potential for spoofing or misconfiguration)\n\n**Critical** or **High** severity classifications would typically be reserved for attacks that have a high potential for significant impact, such as targeted ransomware attacks, zero-day exploits, or attacks that have already breached critical systems. **Medium** severity might involve known vulnerabilities being exploited or brute-force attempts that could potentially lead to a breach if not addressed. **Low** severity could include activities like scanning, minor brute-force attempts, or potential false positives. \n\nThis assessment is highly speculative without more detailed information about the attacks, the systems they targeted, and the context in which they were detected."
+    }
+  },
+  {
+    "time": "2025-12-23T08:58:20.518Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 14
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:00:33.208Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 14
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:00:43.198Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 14
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:00:44.774Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 14
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:00:52.160Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 15
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:00:53.915Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 15
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:00:59.773Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 15
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:01:01.872Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 15
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:01:04.020Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 15
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:01:04.091Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 15
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:01:08.161Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 16
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:01:08.338Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 16
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:01:36.841Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 16
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:01:38.401Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 16
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:01:38.507Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 16
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:01:41.338Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 16
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:03:49.327Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 16
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:03:55.575Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 16
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:03:56.662Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 16
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:03:56.879Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 16
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:04:03.180Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 16
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:04:05.508Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 16
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:04:05.730Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 16
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:05:53.900Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 17
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:05:55.322Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 17
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:06:29.109Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 17
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:08:20.646Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 17
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:08:50.454Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 17
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:08:51.422Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 17
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:08:51.434Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 17
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:08:51.604Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 17
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:11:01.484Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 18
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:11:06.120Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 18
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:11:07.112Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 18
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:11:07.124Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 18
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:11:14.175Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 19
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:14:20.798Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 19
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:14:26.696Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 19
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:14:28.282Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 19
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:14:32.324Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 19
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:14:33.375Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 19
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:14:33.555Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 19
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:14:37.136Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 20
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:16:39.904Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 20
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:16:41.071Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 20
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:16:45.017Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 20
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:17:08.251Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0,
+        "sqli": 28,
+        "xss": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0,
+        "sqli": 0,
+        "xss": 4
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 20,
+        "sqli": 0,
+        "xss": 0
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:17:09.861Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0,
+        "sqli": 28,
+        "xss": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0,
+        "sqli": 0,
+        "xss": 4
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 20,
+        "sqli": 0,
+        "xss": 0
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:17:15.161Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0,
+        "sqli": 29,
+        "xss": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0,
+        "sqli": 0,
+        "xss": 4
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 20,
+        "sqli": 0,
+        "xss": 0
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:17:16.082Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0,
+        "sqli": 29,
+        "xss": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0,
+        "sqli": 0,
+        "xss": 4
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 20,
+        "sqli": 0,
+        "xss": 0
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:17:16.095Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0,
+        "sqli": 29,
+        "xss": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0,
+        "sqli": 0,
+        "xss": 4
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 20,
+        "sqli": 0,
+        "xss": 0
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:17:16.203Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0,
+        "sqli": 29,
+        "xss": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0,
+        "sqli": 0,
+        "xss": 4
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 20,
+        "sqli": 0,
+        "xss": 0
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:17:41.799Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0,
+        "sqli": 29,
+        "xss": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0,
+        "sqli": 0,
+        "xss": 4
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 20,
+        "sqli": 0,
+        "xss": 0
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:17:48.069Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0,
+        "sqli": 29,
+        "xss": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0,
+        "sqli": 0,
+        "xss": 5
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 20,
+        "sqli": 0,
+        "xss": 0
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:24:12.953Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0,
+        "sqli": 29,
+        "xss": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0,
+        "sqli": 0,
+        "xss": 5
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 20,
+        "sqli": 0,
+        "xss": 0
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:24:17.156Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0,
+        "sqli": 30,
+        "xss": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0,
+        "sqli": 0,
+        "xss": 5
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 20,
+        "sqli": 0,
+        "xss": 0
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:39:21.409Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0,
+        "sqli": 31,
+        "xss": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0,
+        "sqli": 0,
+        "xss": 6
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 21,
+        "sqli": 0,
+        "xss": 0
+      }
+    ]
+  },
+  {
+    "time": "2025-12-23T09:45:28.333Z",
+    "attacks": [
+      {
+        "ip": "8.8.8.8",
+        "types": [
+          "SQL Injection"
+        ],
+        "brute": 0,
+        "sqli": 31,
+        "xss": 0
+      },
+      {
+        "ip": "7.7.7.7",
+        "types": [
+          "XSS"
+        ],
+        "brute": 0,
+        "sqli": 0,
+        "xss": 7
+      },
+      {
+        "ip": "9.9.9.9",
+        "types": [
+          "Brute Force"
+        ],
+        "brute": 21,
+        "sqli": 0,
+        "xss": 0
+      }
+    ]
+  }
+]

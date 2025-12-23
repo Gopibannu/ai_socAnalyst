@@ -1,0 +1,25 @@
+{
+  "name": "aga",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "nodemon server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "grok-sdk": "^0.0.1-security",
+    "groq": "^5.1.0",
+    "groq-sdk": "^0.37.0",
+    "nodemailer": "^7.0.12",
+    "nodemon": "^3.1.11",
+    "pdfkit": "^0.17.2"
+  }
+}
