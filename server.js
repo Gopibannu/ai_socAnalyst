@@ -6,7 +6,7 @@ require("dotenv").config();
 
 const { ingestLogs, addLog } = require("./agents/ingestionAgent");
 const { analyzeLogs } = require("./agents/analysisAgent");
-const { decideSeverity } = require("./agents/decisionAgent");
+const { decideSeverityWithAI } = require("./agents/decisionAgent");
 const { respond } = require("./agents/responseAgent");
 const { generateReport } = require("./agents/reportAgent");
 const { sendReportEmail } = require("./agents/emailAgent");
@@ -17,15 +17,19 @@ app.use(cors());
 app.use(express.json());
 app.use(express.static("public"));
 
+app.get("/health", (req, res) => {
+  res.json({ status: "ok", service: "ai-soc-analyst" });
+});
+
 app.post("/inject-log", (req, res) => {
   addLog(req.body);
   res.json({ ok: true });
 });
-app.post("/analyze", (req, res) => {
+app.post("/analyze", async (req, res) => {
   try {
     const logs = ingestLogs();
     const attacks = analyzeLogs(logs);
-    const decision = decideSeverity(attacks);
+    const decision = await decideSeverityWithAI(attacks);
     const response = respond(attacks);
 
     res.json({
@@ -35,7 +39,7 @@ app.post("/analyze", (req, res) => {
     });
 
   } catch (err) {
-    console.error("❌ ANALYZE CRASH:", err);
+    console.error("ANALYZE CRASH:", err);
     res.status(500).json({
       error: "Analysis failed safely"
     });

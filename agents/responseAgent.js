@@ -14,39 +14,41 @@ function safeReadJSON(file, fallback) {
   }
 }
 
-function respond(attacks) {
+function shouldBlockAttack(attack) {
+  return (attack.brute || 0) > 4 || (attack.sqli || 0) >= 1 || (attack.xss || 0) >= 1;
+}
+
+function respond(attacks, options = {}) {
   try {
-    // Ensure data directory
     if (!fs.existsSync(DATA_DIR)) {
-      fs.mkdirSync(DATA_DIR);
+      fs.mkdirSync(DATA_DIR, { recursive: true });
     }
 
     const blocked = safeReadJSON(BLOCK_FILE, []);
     const incidents = safeReadJSON(INCIDENT_FILE, []);
+    const newlyBlocked = [];
 
     attacks.forEach(a => {
-      if (a.brute > 4 && !blocked.includes(a.ip)) {
+      if (shouldBlockAttack(a) && !blocked.includes(a.ip)) {
         blocked.push(a.ip);
+        newlyBlocked.push(a.ip);
       }
     });
 
-    incidents.push({
-      time: new Date().toISOString(),
-      attacks
-    });
+    if (!options.dryRun) {
+      incidents.push({
+        time: new Date().toISOString(),
+        attacks
+      });
+      fs.writeFileSync(BLOCK_FILE, JSON.stringify(blocked, null, 2));
+      fs.writeFileSync(INCIDENT_FILE, JSON.stringify(incidents, null, 2));
+    }
 
-    fs.writeFileSync(BLOCK_FILE, JSON.stringify(blocked, null, 2));
-    fs.writeFileSync(INCIDENT_FILE, JSON.stringify(incidents, null, 2));
-
-    return { blocked };
-
+    return { blocked, newlyBlocked };
   } catch (err) {
-    console.error("❌ RESPONSE AGENT ERROR:", err);
-    return { blocked: [] };
+    console.error("RESPONSE AGENT ERROR:", err);
+    return { blocked: [], newlyBlocked: [] };
   }
 }
 
-module.exports = { respond };
-
-git config --global user.name "Gopi Chandu"
-git config --global user.email "gopichandupaladugu1@gmail.com"
+module.exports = { respond, shouldBlockAttack };

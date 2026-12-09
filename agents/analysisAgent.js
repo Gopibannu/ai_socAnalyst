@@ -1,11 +1,22 @@
+const SQLI_PATTERNS = [
+  /('|%27)\s*(or|and)\s*(\d+=\d+|true|'[^']*'\s*=\s*'[^']*)/i,
+  /\bunion\s+(all\s+)?select\b/i,
+  /;\s*(drop|delete|insert|update|alter)\s+/i,
+  /(--|#|\/\*)\s*$/i
+];
+
+const XSS_PATTERNS = [
+  /<\s*script\b[^>]*>/i,
+  /\bon(error|load|click|mouseover|focus)\s*=/i,
+  /javascript\s*:/i,
+  /<\s*(img|svg|iframe)\b[^>]*\bon\w+\s*=/i
+];
+
 function analyzeLogs(logs) {
   const map = {};
 
-  const SQLI_REGEX = /('|%27)\s*(or|and)\s*\d+=\d+/i;
-  const XSS_REGEX = /<\s*script.*?>/i;
-
   logs.forEach(log => {
-    const ip = log.source_ip;
+    const ip = log.source_ip || "unknown";
     const payload = (log.payload || "").toLowerCase().trim();
 
     if (!map[ip]) {
@@ -18,24 +29,21 @@ function analyzeLogs(logs) {
       };
     }
 
-    // 🔐 Brute Force
-    if (payload.includes("login failed")) {
+    if (payload.includes("login failed") || payload.includes("invalid password") || payload.includes("auth failed")) {
       map[ip].brute++;
       if (!map[ip].types.includes("Brute Force")) {
         map[ip].types.push("Brute Force");
       }
     }
 
-    // 💉 SQL Injection
-    if (SQLI_REGEX.test(payload)) {
+    if (SQLI_PATTERNS.some(rx => rx.test(payload))) {
       map[ip].sqli++;
       if (!map[ip].types.includes("SQL Injection")) {
         map[ip].types.push("SQL Injection");
       }
     }
 
-    // ⚠️ XSS
-    if (XSS_REGEX.test(payload)) {
+    if (XSS_PATTERNS.some(rx => rx.test(payload))) {
       map[ip].xss++;
       if (!map[ip].types.includes("XSS")) {
         map[ip].types.push("XSS");
