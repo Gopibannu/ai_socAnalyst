@@ -1,72 +1,205 @@
-body {
+* {
+  box-sizing: border-box;
   margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f4f6f8;
+  padding: 0;
 }
 
-header {
-  background: #0f172a;
-  color: white;
-  padding: 20px;
-  text-align: center;
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: #0b1120;
+  color: #e2e8f0;
+  line-height: 1.5;
+  padding: 24px;
 }
 
-.actions {
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
   display: flex;
-  gap: 10px;
-  justify-content: center;
-  margin: 20px;
+  flex-direction: column;
+  gap: 18px;
 }
 
-button {
-  padding: 10px 16px;
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #1e293b;
+  padding-bottom: 14px;
+}
+
+.topbar h1 {
+  font-size: 1.65rem;
+  color: #f8fafc;
+}
+
+.subtitle {
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.status-pill {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.kpi-card, .panel {
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.kpi-label {
+  display: block;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin-bottom: 6px;
+}
+
+.kpi-value {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.panel h2 {
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+  color: #f1f5f9;
+}
+
+.badge {
+  background: #1e293b;
+  color: #93c5fd;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-family: Consolas, monospace;
+}
+
+.triage-text {
+  color: #cbd5e1;
+  font-size: 0.95rem;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 14px;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.btn {
+  padding: 8px 14px;
+  border-radius: 6px;
   border: none;
-  border-radius: 5px;
   cursor: pointer;
-  background: #2563eb;
-  color: white;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
 }
 
-button.report {
-  background: #16a34a;
+.btn-primary { background: #2563eb; color: #fff; }
+.btn-primary:hover { background: #1d4ed8; }
+.btn-secondary { background: #1e293b; color: #e2e8f0; border: 1px solid #334155; }
+.btn-secondary:hover { background: #334155; }
+.btn-warn { background: #b45309; color: #fff; }
+.btn-warn:hover { background: #92400e; }
+
+.custom-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
-.table-section {
-  padding: 20px;
+.custom-form input {
+  flex: 1;
+  min-width: 160px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+.toast {
+  background: #0f172a;
+  border-left: 3px solid #3b82f6;
+  padding: 10px 12px;
+  border-radius: 4px;
+  font-size: 0.88rem;
+  color: #cbd5e1;
 }
 
 table {
   width: 100%;
-  background: white;
   border-collapse: collapse;
+  font-size: 0.88rem;
 }
 
 th, td {
-  padding: 12px;
-  border-bottom: 1px solid #e5e7eb;
-  text-align: center;
+  text-align: left;
+  padding: 9px 8px;
+  border-bottom: 1px solid #1f2937;
 }
 
 th {
-  background: #f1f5f9;
+  color: #94a3b8;
+  font-weight: 600;
 }
 
-.blocked {
-  color: red;
-  font-weight: bold;
+.blocked { color: #f87171; font-weight: 700; }
+.monitor { color: #fbbf24; font-weight: 600; }
+.empty { color: #64748b; text-align: center; }
+
+.sev-critical { color: #f87171; }
+.sev-high { color: #fb923c; }
+.sev-medium { color: #facc15; }
+.sev-low { color: #34d399; }
+
+.blocked-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
-.monitor {
-  color: orange;
-  font-weight: bold;
+.blocked-list li {
+  background: #0f172a;
+  border: 1px solid #1e293b;
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-family: Consolas, monospace;
+  font-size: 0.88rem;
+  color: #fca5a5;
 }
 
-.empty {
-  color: gray;
-}
-
-footer {
-  text-align: center;
-  padding: 10px;
-  background: #e5e7eb;
+@media (max-width: 820px) {
+  .kpis, .grid-2 { grid-template-columns: 1fr; }
 }

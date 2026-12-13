@@ -1,50 +1,102 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>SOC Analyst Dashboard</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI SOC Analyst — 6-Agent Security Operations Center</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1>AI SOC Analyst</h1>
+        <p class="subtitle">6-Agent Autonomous Triage Pipeline • SQLi, XSS &amp; Brute-Force Detection</p>
+      </div>
+      <div class="status-pill" id="serverStatus">ONLINE • :3000</div>
+    </header>
 
-<header>
-  <h1>🛡️ SOC Analyst Dashboard</h1>
-  <p>Security Operations Center</p>
-</header>
+    <section class="kpis">
+      <div class="kpi-card">
+        <span class="kpi-label">Ingested Logs</span>
+        <span class="kpi-value" id="kpiLogs">-</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Recorded Incidents</span>
+        <span class="kpi-value" id="kpiIncidents">-</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Blocked IPs</span>
+        <span class="kpi-value" id="kpiBlocked">-</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Current Severity</span>
+        <span class="kpi-value sev-low" id="kpiSeverity">Low</span>
+      </div>
+    </section>
 
-<section class="actions">
-  <button onclick="injectBrute()">Simulate Brute Force</button>
-  <button onclick="injectXSS()">Simulate XSS</button>
-  <button onclick="injectSQL()">Simulate SQL Injection</button>
-  <button onclick="runAnalysis()">Run Analysis</button>
-  
-  <button class="report" onclick="generateReport()">Generate Overall Report</button>
-  <button onclick="emailReport()">Email Report</button>
+    <section class="panel">
+      <div class="panel-header">
+        <h2>AI Tier-2 Triage Summary</h2>
+        <span class="badge" id="engineBadge">Awaiting Analysis</span>
+      </div>
+      <p id="triageSummary" class="triage-text">Click "Run 6-Agent Analysis" to inspect ingested logs, score severity, and block malicious IPs.</p>
+    </section>
 
-</section>
+    <section class="grid-2">
+      <div class="panel">
+        <h2>Simulate or Inject Security Log</h2>
+        <div class="btn-row">
+          <button class="btn btn-warn" onclick="injectSample('9.9.9.9', 'login failed')">Simulate Brute Force</button>
+          <button class="btn btn-warn" onclick="injectSample('7.7.7.7', '&lt;script&gt;alert(1)&lt;/script&gt;')">Simulate XSS</button>
+          <button class="btn btn-warn" onclick="injectSample('8.8.8.8', &quot;' OR 1=1 --&quot;)">Simulate SQLi</button>
+        </div>
+        <form id="customLogForm" class="custom-form" onsubmit="submitCustomLog(event)">
+          <input type="text" id="customIp" placeholder="Source IP (e.g. 203.0.113.42)" required>
+          <input type="text" id="customPayload" placeholder="Payload (e.g. UNION SELECT * FROM users)" required>
+          <button type="submit" class="btn btn-secondary">Inject Custom Log</button>
+        </form>
+      </div>
 
-<section class="table-section">
-  <h2>Threat Overview</h2>
-  <table>
-    <thead>
-      <tr>
-        <th>IP Address</th>
-        <th>Attack Type</th>
-        <th>Attempts</th>
-        <th>Status</th>
-      </tr>
-    </thead>
-    <tbody id="threatTable">
-      <tr>
-        <td colspan="4" class="empty">No data yet</td>
-      </tr>
-    </tbody>
-  </table>
-</section>
+      <div class="panel">
+        <h2>Pipeline &amp; Reporting Actions</h2>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="runAnalysis()">Run 6-Agent Analysis</button>
+          <button class="btn btn-secondary" onclick="generateReport()">Generate PDF Report</button>
+          <a class="btn btn-secondary" href="/download-report" target="_blank">Download PDF</a>
+          <button class="btn btn-secondary" onclick="emailReport()">Email Report</button>
+        </div>
+        <div id="toast" class="toast">Ready.</div>
+      </div>
+    </section>
 
-<footer>
-  SOC Analyst Tool © 2025
-</footer>
+    <section class="grid-2">
+      <div class="panel">
+        <h2>Threat Overview</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>IP Address</th>
+              <th>Attack Types</th>
+              <th>Brute / SQLi / XSS</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="threatTable">
+            <tr><td colspan="4" class="empty">Run analysis to view detected threats</td></tr>
+          </tbody>
+        </table>
+      </div>
 
-<script src="script.js"></script>
+      <div class="panel">
+        <h2>Auto-Blocked IPs</h2>
+        <ul id="blockedList" class="blocked-list">
+          <li class="empty">Loading...</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
 </body>
 </html>

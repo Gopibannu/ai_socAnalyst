@@ -21,6 +21,26 @@ app.get("/health", (req, res) => {
   res.json({ status: "ok", service: "ai-soc-analyst" });
 });
 
+app.get("/status", (req, res) => {
+  const dataDir = path.join(__dirname, "data");
+  const readCount = file => {
+    try {
+      const p = path.join(dataDir, file);
+      return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf-8")) : [];
+    } catch {
+      return [];
+    }
+  };
+  const logs = readCount("logs.json");
+  const incidents = readCount("incidents.json");
+  const blocked = readCount("blocked_ips.json");
+  res.json({
+    logs_count: logs.length,
+    incidents_count: incidents.length,
+    blocked_ips: blocked
+  });
+});
+
 app.post("/inject-log", (req, res) => {
   addLog(req.body);
   res.json({ ok: true });

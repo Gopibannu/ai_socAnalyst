@@ -1,97 +1,107 @@
-async function injectBrute() {
-  await fetch("/inject-log", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      source_ip: "9.9.9.9",
-      payload: "login failed"
-    })
-  });
-  alert("Brute force simulated");
-}
-async function injectXSS() {
-  await fetch("/inject-log", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      source_ip: "7.7.7.7",
-      payload: "<script>alert('xss')</script>"
-    })
-  });
-  alert("XSS attack simulated");
+function setToast(msg) {
+  document.getElementById("toast").textContent = msg;
 }
 
-async function injectSQL() {
-  await fetch("/inject-log", {
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+async function refreshStatus() {
+  try {
+    const res = await fetch("/status");
+    const data = await res.json();
+    document.getElementById("kpiLogs").textContent = data.logs_count ?? 0;
+    document.getElementById("kpiIncidents").textContent = data.incidents_count ?? 0;
+    const blocked = data.blocked_ips || [];
+    document.getElementById("kpiBlocked").textContent = blocked.length;
+    renderBlockedList(blocked);
+  } catch (err) {
+    setToast("Could not load status: " + err.message);
+  }
+}
+
+function renderBlockedList(blocked) {
+  const ul = document.getElementById("blockedList");
+  if (!blocked || blocked.length === 0) {
+    ul.innerHTML = '<li class="empty">No blocked IPs yet</li>';
+    return;
+  }
+  ul.innerHTML = blocked.map(ip => `<li>BLOCKED: ${escapeHtml(ip)}</li>`).join("");
+}
+
+async function injectSample(source_ip, payload) {
+  const res = await fetch("/inject-log", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      source_ip: "8.8.8.8",
-      payload: "' OR 1=1"
-    })
+    body: JSON.stringify({ source_ip, payload })
   });
-  alert("SQL injection simulated");
+  if (res.ok) {
+    setToast(`Injected log from ${source_ip}. Click "Run 6-Agent Analysis" to process.`);
+    await refreshStatus();
+  }
 }
+
+async function submitCustomLog(e) {
+  e.preventDefault();
+  const ip = document.getElementById("customIp").value.trim();
+  const payload = document.getElementById("customPayload").value.trim();
+  if (!ip || !payload) return;
+  await injectSample(ip, payload);
+  document.getElementById("customPayload").value = "";
+}
+
 async function runAnalysis() {
+  setToast("Running 6-agent pipeline...");
   const res = await fetch("/analyze", { method: "POST" });
   const data = await res.json();
 
+  const sevEl = document.getElementById("kpiSeverity");
+  const sev = data.decision?.severity || "Low";
+  sevEl.textContent = sev;
+  sevEl.className = `kpi-value sev-${sev.toLowerCase()}`;
+
+  document.getElementById("engineBadge").textContent = data.decision?.engine || "deterministic_rules";
+  document.getElementById("triageSummary").textContent = data.decision?.triage_summary || "Analysis completed.";
+
+  const blockedSet = new Set(data.response?.blocked || []);
+  renderBlockedList(Array.from(blockedSet));
+
   const table = document.getElementById("threatTable");
-  table.innerHTML = "";
-
   if (!data.attacks || data.attacks.length === 0) {
-    table.innerHTML =
-      `<tr><td colspan="4" class="empty">No threats detected</td></tr>`;
-    return;
+    table.innerHTML = '<tr><td colspan="4" class="empty">No threats detected</td></tr>';
+  } else {
+    table.innerHTML = data.attacks.map(a => {
+      const isBlocked = blockedSet.has(a.ip);
+      const counts = `${a.brute || 0} / ${a.sqli || 0} / ${a.xss || 0}`;
+      return `
+        <tr>
+          <td>${escapeHtml(a.ip)}</td>
+          <td>${escapeHtml((a.types || []).join(", ") || "None")}</td>
+          <td>${counts}</td>
+          <td class="${isBlocked ? "blocked" : "monitor"}">${isBlocked ? "BLOCKED" : "MONITOR"}</td>
+        </tr>
+      `;
+    }).join("");
   }
 
-  data.attacks.forEach(a => {
-    const attempts = a.brute + a.sqli + a.xss || "-";
-
-    const status = a.brute > 4 ? "BLOCKED" : "MONITOR";
-
-    table.innerHTML += `
-      <tr>
-        <td>${a.ip}</td>
-        <td>${a.types.join(", ")}</td>
-        <td>${attempts}</td>
-        <td class="${status === "BLOCKED" ? "blocked" : "monitor"}">
-          ${status}
-        </td>
-      </tr>
-    `;
-  });
+  await refreshStatus();
+  setToast(`Analysis complete — Severity: ${sev}.`);
 }
+
 async function generateReport() {
-  try {
-    const res = await fetch("/generate-report", { method: "POST" });
-    const data = await res.json();
-
-    if (!res.ok) {
-      alert(data.error || "Failed to generate report");
-      return;
-    }
-
-    alert(data.message);
-  } catch (err) {
-    console.error(err);
-    alert("Client error while generating report");
-  }
+  const res = await fetch("/generate-report", { method: "POST" });
+  const data = await res.json();
+  setToast(res.ok ? data.message : (data.error || "Report generation failed"));
 }
-
 
 async function emailReport() {
-  try {
-    const res = await fetch("/email-report", { method: "POST" });
-    const data = await res.json();
-
-    if (!res.ok) {
-      alert(data.error || "Failed to email report");
-      return;
-    }
-
-    alert(data.message);
-  } catch (err) {
-    alert("Client error while emailing report");
-  }
+  const res = await fetch("/email-report", { method: "POST" });
+  const data = await res.json();
+  setToast(res.ok ? data.message : (data.error || "Email failed (configure EMAIL_USER/EMAIL_PASS)"));
 }
+
+window.addEventListener("DOMContentLoaded", refreshStatus);
